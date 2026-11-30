@@ -104,7 +104,7 @@ export default function Home() {
         <article><span className="feature-icon">♜</span><div><b>Ưu đãi quán quen</b><small>Ưu đãi theo điều kiện<br/>của từng cửa hàng</small></div></article>
         <article><span className="feature-icon">🛒</span><div><b>Quyền lợi tại điểm bán</b><small>Ưu đãi theo điều kiện<br/>của từng cửa hàng</small></div></article>
         <article><span className="feature-icon">▤</span><div><b>Khám phá quanh bạn</b><small>Ưu tiên cửa hàng<br/>tại Đà Nẵng</small></div></article>
-        <article><span className="feature-icon">♟</span><div><b>Cộng đồng tiêu dùng</b><small>Cùng nhau mua tốt hơn<br/>mỗi ngày</small></div></article>
+        <article><span className="feature-icon">♟</span><div><b>Mạng lưới đối tác</b><small>Nhiều điểm bán, nhiều<br/>quyền lợi thiết thực</small></div></article>
       </section>
       <section className="benefit-section-frame wrap">
       <section className="intro wrap" id="community">
