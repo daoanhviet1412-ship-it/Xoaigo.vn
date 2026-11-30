@@ -81,9 +81,9 @@ export default function Home() {
             <a className="btn btn-soft" href="#community">Khám phá hệ thống</a>
           </div>
           <div className="hero-stats desktop-hero-stats">
-            <div><strong>1.000.000+</strong><span>Mục tiêu dài hạn</span></div>
-            <div><strong>50.000+</strong><span>Mục tiêu dài hạn</span></div>
-            <div><strong>Cùng nhau</strong><span>Phát triển mỗi ngày</span></div>
+            <div><strong>4 bước</strong><span>Quy trình vận hành rõ ràng</span></div>
+            <div><strong>Theo % bill</strong><span>Cửa hàng chủ động ưu đãi</span></div>
+            <div><strong>Đà Nẵng</strong><span>Hỗ trợ trực tiếp tại địa phương</span></div>
           </div>
         </div>
 
@@ -96,9 +96,9 @@ export default function Home() {
         </div>
       </div>
       <div className="hero-stats mobile-hero-stats">
-        <div><strong>1.000.000+</strong><span>Mục tiêu thành viên</span></div>
-        <div><strong>50.000+</strong><span>Mục tiêu quán đối tác</span></div>
-        <div><strong>Cùng nhau</strong><span>Phát triển mỗi ngày</span></div>
+        <div><strong>4 bước</strong><span>Quy trình rõ ràng</span></div>
+        <div><strong>Theo % bill</strong><span>Chủ động mức ưu đãi</span></div>
+        <div><strong>Đà Nẵng</strong><span>Hỗ trợ trực tiếp</span></div>
       </div>
       <section className="feature-ribbon wrap">
         <article><span className="feature-icon">♜</span><div><b>Ưu đãi quán quen</b><small>Ưu đãi theo điều kiện<br/>của từng cửa hàng</small></div></article>
