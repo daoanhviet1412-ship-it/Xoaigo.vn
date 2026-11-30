@@ -1,0 +1,1028 @@
+/* Premium Minimalism — applies only from section 2 onward.
+   Intentionally does not target .nav, .hero, .mobile-hero-art, .hero-stats or .feature-ribbon. */
+
+.intro.wrap {
+  width: min(1200px, calc(100% - 72px));
+  padding: 116px 0 58px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(280px, .72fr);
+  gap: clamp(48px, 8vw, 112px);
+  align-items: end;
+  background: transparent;
+}
+.intro .eyebrow,
+.merchant-copy .eyebrow,
+.faq-heading .eyebrow {
+  color: #66836f;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+.intro h2,
+.faq-heading h2 {
+  color: #26372d;
+  font-size: clamp(38px, 4.1vw, 54px);
+  line-height: 1.12;
+  letter-spacing: -2.2px;
+  margin: 20px 0 0;
+  font-weight: 700;
+}
+.intro h2 em,
+.faq-heading h2 em,
+.merchant-copy h2 em {
+  color: #247247;
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+}
+.intro-copy { max-width: 440px; padding-bottom: 4px; }
+.intro-copy p {
+  color: #68766d;
+  font-size: 16px;
+  line-height: 1.9;
+  margin: 0 0 25px;
+}
+.under-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #285c3c;
+  font-size: 13px;
+  font-weight: 700;
+  padding-bottom: 9px;
+  border-bottom: 1px solid #b7c9bc;
+}
+.under-link span { color: #27804c; }
+
+.benefit-grid.wrap {
+  width: min(1200px, calc(100% - 72px));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  padding: 18px 0 120px;
+}
+.benefit-card,
+.benefit-feature,
+.benefit-warm,
+.benefit-green {
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #e5ebe5;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 10px 34px rgba(34, 61, 43, .045);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.benefit-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 42px rgba(34, 61, 43, .09);
+}
+.benefit-image { height: 228px; background: #edf1eb; }
+.benefit-image img { object-fit: cover !important; }
+.benefit-feature .benefit-image img { object-fit: cover !important; }
+.benefit-content { padding: 27px 27px 31px; }
+.card-index {
+  color: #6d8b75;
+  font-size: 9px;
+  letter-spacing: 1.7px;
+}
+.benefit-content h3,
+.benefit-card h3 {
+  color: #293a30;
+  font-size: clamp(22px, 2vw, 27px);
+  line-height: 1.2;
+  letter-spacing: -.8px;
+  margin: 17px 0 12px;
+}
+.benefit-content h3 em,
+.benefit-card h3 em {
+  color: #28764a !important;
+  font-family: 'Playfair Display', serif !important;
+  font-style: italic;
+  font-weight: 600;
+}
+.benefit-content p,
+.benefit-card p {
+  max-width: 34ch;
+  color: #69776e;
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+.how-section {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(82px, 9vw, 124px) 0;
+  background: #183f2d;
+  color: #fff;
+}
+.how-section:before {
+  content: "";
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  right: -210px;
+  top: -270px;
+  border: 1px solid rgba(224, 241, 228, .12);
+  border-radius: 50%;
+  box-shadow: 0 0 0 55px rgba(224, 241, 228, .025), 0 0 0 110px rgba(224, 241, 228, .02);
+  pointer-events: none;
+}
+.how-layout {
+  position: relative;
+  z-index: 1;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: clamp(52px, 8vw, 112px);
+}
+.how-intro h2 {
+  color: #fff;
+  font-size: clamp(34px, 3.6vw, 46px);
+  line-height: 1.15;
+  letter-spacing: -1.7px;
+  margin: 21px 0 18px;
+}
+.how-intro h2 em { color: #c8e4ce; }
+.how-intro > p {
+  max-width: 410px;
+  color: rgba(245, 250, 246, .76);
+  font-size: 15px;
+  line-height: 1.85;
+}
+.how-visual {
+  max-width: 430px;
+  height: 220px;
+  margin-top: 38px;
+  border-radius: 20px;
+  box-shadow: none;
+}
+.how-visual img { object-fit: cover; }
+.how-visual .food-coupon { display: none !important; }
+.step-list { border-top: 1px solid rgba(255,255,255,.2); }
+.step {
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 18px;
+  padding: 25px 0;
+  border-color: rgba(255,255,255,.2);
+}
+.step-no {
+  color: #c7e3ce;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+.step h3 {
+  color: #fff;
+  font-size: 18px;
+  letter-spacing: -.2px;
+  margin: 0 0 8px;
+}
+.step p {
+  color: rgba(245,250,246,.72);
+  font-size: 14px;
+  line-height: 1.75;
+  margin: 0;
+}
+.step-arrow { display: none; }
+.how-trust-note {
+  margin: 22px 0 0;
+  padding: 17px 19px;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 14px;
+  background: rgba(255,255,255,.055);
+  color: rgba(245,250,246,.78);
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.merchant-section {
+  padding: clamp(84px, 9vw, 120px) 0;
+  background: #f7f8f4;
+}
+.merchant-layout {
+  grid-template-columns: minmax(0, 1fr) minmax(0, .92fr);
+  gap: clamp(52px, 8vw, 108px);
+}
+.merchant-photo {
+  height: 560px;
+  border-radius: 24px;
+  background: #e8eee8;
+  box-shadow: none;
+}
+.merchant-photo img { object-fit: cover; object-position: center; }
+.merchant-copy h2 {
+  color: #293a30;
+  font-size: clamp(35px, 3.8vw, 48px);
+  line-height: 1.14;
+  letter-spacing: -1.8px;
+  margin: 20px 0 18px;
+}
+.merchant-copy > p {
+  max-width: 480px;
+  color: #68766d;
+  font-size: 15px;
+  line-height: 1.85;
+}
+.merchant-points {
+  margin: 30px 0 32px;
+  border-top: 1px solid #dce6dd;
+}
+.merchant-points div {
+  grid-template-columns: 38px minmax(0,1fr);
+  gap: 14px;
+  padding: 17px 0;
+  border-color: #dce6dd;
+}
+.merchant-points b {
+  color: #43815a;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+.merchant-points span {
+  color: #52665a;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.merchant-copy .btn-primary {
+  min-height: 52px;
+  padding: 16px 23px;
+  font-size: 13px;
+  box-shadow: none;
+}
+
+.faq-section.wrap {
+  width: min(1080px, calc(100% - 72px));
+  grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr);
+  gap: clamp(52px, 8vw, 112px);
+  padding-top: 118px;
+  padding-bottom: 122px;
+}
+.faq-heading h2 { font-size: clamp(36px, 3.8vw, 48px); }
+.faq-heading > p {
+  color: #718076;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-top: 20px;
+}
+.faq-list { border-top: 1px solid #e1e9e2; }
+.faq-item { border-color: #e1e9e2; }
+.faq-item summary {
+  padding: 23px 0;
+  color: #2d4034;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.faq-item summary b {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #edf4ee;
+  color: #28764a;
+  font-size: 18px;
+}
+.faq-item p {
+  max-width: 620px;
+  padding: 0 40px 23px 0;
+  color: #68766d;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.reg-section {
+  width: 100%;
+  max-width: none;
+  padding: 100px max(36px, calc((100% - 1080px)/2)) 112px;
+  background: #f2f6f1;
+  scroll-margin-top: 90px;
+}
+.reg-heading { max-width: 680px; margin-bottom: 38px; }
+.reg-heading .eyebrow { color: #66836f; }
+.reg-heading h2 {
+  color: #293a30;
+  font-size: clamp(36px, 4vw, 48px);
+  letter-spacing: -1.8px;
+}
+.reg-heading h2 em { color: #28764a; }
+.reg-heading > p {
+  color: #68766d;
+  font-size: 15px;
+  line-height: 1.75;
+}
+.reg-card {
+  max-width: 820px;
+  border: 1px solid #e1e9e2;
+  border-radius: 22px;
+  box-shadow: 0 18px 55px rgba(32, 67, 43, .07);
+}
+.reg-tabs { background: #f1f5f0; }
+.reg-tabs button { min-height: 50px; font-size: 14px; }
+.reg-form-wrap { padding: 38px 44px 42px; }
+.reg-form-wrap h3 { font-size: 25px; }
+.reg-description { font-size: 14px; }
+.reg-field { font-size: 14px; }
+.reg-field input,
+.reg-field select,
+.reg-field textarea { border-radius: 12px; }
+.reg-choice { border-radius: 12px; }
+.reg-consent, .reg-privacy { font-size: 13px; line-height: 1.75; }
+
+.join-section {
+  position: relative;
+  overflow: hidden;
+  padding: 64px 0;
+  background: #183f2d;
+}
+.join-section:after {
+  content: "";
+  position: absolute;
+  width: 390px;
+  height: 390px;
+  right: -180px;
+  bottom: -280px;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 50%;
+  box-shadow: 0 0 0 45px rgba(255,255,255,.025), 0 0 0 90px rgba(255,255,255,.02);
+  pointer-events: none;
+}
+.join-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  align-items: center;
+}
+.join-inner > div { max-width: 740px; }
+.join-inner .eyebrow.light { color: #c8e4ce; }
+.join-inner h2 {
+  color: #fff;
+  font-size: clamp(28px, 3vw, 38px);
+  line-height: 1.18;
+  letter-spacing: -1px;
+  margin: 13px 0 12px;
+}
+.join-inner h2 em { color: #c8e4ce; }
+.join-inner p {
+  max-width: 620px;
+  color: rgba(255,255,255,.76);
+  font-size: 14px;
+  line-height: 1.75;
+}
+.join-inner .btn-light {
+  flex: 0 0 auto;
+  min-height: 50px;
+  padding: 15px 23px;
+  border-radius: 30px;
+  background: #f4c66a;
+  color: #263b2e;
+  font-size: 13px;
+  box-shadow: none;
+}
+footer { background: #fbfcfa; }
+.footer-main {
+  min-height: 100px;
+  padding: 27px 0;
+  border-color: #e5ebe5;
+}
+.footer-brand img.brand-primary { width: 190px; height: auto; }
+.footer-tagline {
+  color: #738478;
+  font-size: 15px;
+}
+.footer-main nav {
+  gap: 26px;
+  color: #647469;
+  font-size: 12px;
+}
+.footer-bottom {
+  padding: 18px 0 22px;
+  color: #849087;
+  font-size: 11px;
+}
+.footer-bottom b { color: #28764a; }
+
+@media (max-width: 900px) {
+  .intro.wrap { gap: 42px; }
+  .benefit-grid.wrap { gap: 16px; }
+  .benefit-content { padding: 23px 21px 26px; }
+  .benefit-image { height: 190px; }
+  .how-layout { gap: 48px; }
+  .merchant-layout { gap: 46px; }
+  .merchant-photo { height: 470px; }
+  .faq-section.wrap { gap: 48px; }
+}
+@media (max-width: 700px) {
+  .intro.wrap {
+    width: calc(100% - 38px);
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 72px 0 35px;
+  }
+  .intro h2 { font-size: 37px; letter-spacing: -1.5px; }
+  .intro-copy p { font-size: 15px; line-height: 1.8; }
+  .benefit-grid.wrap {
+    width: calc(100% - 38px);
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 12px 0 76px;
+  }
+  .benefit-card { border-radius: 20px; }
+  .benefit-image { height: 210px; }
+  .benefit-content { padding: 22px 23px 26px; }
+  .benefit-content h3, .benefit-card h3 { font-size: 25px; }
+  .benefit-content p, .benefit-card p { font-size: 14px; }
+  .how-section { padding: 72px 0; }
+  .how-layout { grid-template-columns: 1fr; gap: 38px; }
+  .how-intro h2 { font-size: 35px; }
+  .how-intro > p { font-size: 15px; }
+  .how-visual { height: 190px; max-width: none; margin-top: 26px; }
+  .step { padding: 20px 0; }
+  .step h3 { font-size: 17px; }
+  .step p { font-size: 14px; }
+  .how-trust-note { font-size: 13px; padding: 15px 16px; }
+  .merchant-section { padding: 72px 0; }
+  .merchant-layout { grid-template-columns: 1fr; gap: 32px; }
+  .merchant-photo { height: 300px; border-radius: 20px; }
+  .merchant-copy h2 { font-size: 36px; }
+  .merchant-copy > p { font-size: 15px; }
+  .merchant-points { margin: 24px 0 27px; }
+  .merchant-points span { font-size: 14px; }
+  .faq-section.wrap {
+    width: calc(100% - 38px);
+    grid-template-columns: 1fr;
+    gap: 27px;
+    padding-top: 76px;
+    padding-bottom: 82px;
+  }
+  .faq-heading h2 { font-size: 38px; }
+  .faq-heading > p { font-size: 14px; }
+  .faq-item summary { padding: 19px 0; font-size: 14px; }
+  .faq-item p { font-size: 14px; padding-right: 12px; }
+  .reg-section { padding: 72px 19px 78px; }
+  .reg-heading { margin-bottom: 28px; }
+  .reg-heading h2 { font-size: 35px; }
+  .reg-form-wrap { padding: 26px 20px 28px; }
+  .join-section { padding: 48px 0; }
+  .join-inner { align-items: flex-start; flex-direction: column; gap: 20px; }
+  .join-inner h2 { font-size: 28px; }
+  .join-inner p { font-size: 14px; }
+  .footer-main { min-height: 0; padding: 26px 0; gap: 20px; }
+  .footer-brand img.brand-primary { width: 175px; }
+  .footer-tagline { display: none; }
+  .footer-main nav { width: 100%; flex-wrap: wrap; gap: 16px 22px; font-size: 12px; }
+  .footer-bottom { align-items: flex-start; flex-direction: column; gap: 8px; font-size: 10px; line-height: 1.6; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .benefit-card { transition: none; }
+  .benefit-card:hover { transform: none; }
+}
+
+
+/* V2 — stronger editorial redesign, using the exact classes in app/page.tsx.
+   Scope begins at .intro; navigation, hero and feature-ribbon remain untouched. */
+main > .intro#community {
+  width: min(1040px, calc(100% - 80px)) !important;
+  display: block !important;
+  padding: 132px 0 54px !important;
+  text-align: center;
+}
+main > .intro#community .intro-heading { max-width: 780px; margin: 0 auto 28px; }
+main > .intro#community .intro-heading .eyebrow { justify-content: center; }
+main > .intro#community .intro-heading h2 {
+  font-size: clamp(42px, 5vw, 62px) !important;
+  line-height: 1.08 !important;
+  letter-spacing: -2.6px !important;
+  color: #26382d !important;
+  margin-top: 22px !important;
+}
+main > .intro#community .intro-copy {
+  max-width: 650px !important;
+  margin: 0 auto;
+  padding: 0 !important;
+}
+main > .intro#community .intro-copy p {
+  color: #68776d !important;
+  font-size: 16px !important;
+  line-height: 1.9 !important;
+}
+main > .intro#community .under-link {
+  color: #176d3d !important;
+  font-size: 13px !important;
+}
+main > .benefit-grid[aria-label="Quyền lợi thành viên"] {
+  width: min(1200px, calc(100% - 80px)) !important;
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 22px !important;
+  padding: 18px 0 126px !important;
+}
+main > .benefit-grid .benefit-card {
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  background: #fff !important;
+  border: 1px solid #e4ebe5 !important;
+  border-radius: 22px !important;
+  overflow: hidden !important;
+  box-shadow: 0 12px 34px rgba(27, 57, 37, .07) !important;
+}
+main > .benefit-grid .benefit-image {
+  width: 100% !important;
+  height: 245px !important;
+  min-height: 0 !important;
+  flex: 0 0 245px !important;
+  overflow: hidden !important;
+  background: #edf2ed !important;
+}
+main > .benefit-grid .benefit-image img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+main > .benefit-grid .benefit-content {
+  padding: 28px 27px 32px !important;
+  align-self: stretch !important;
+}
+main > .benefit-grid .card-index {
+  color: #62836c !important;
+  font-size: 10px !important;
+  letter-spacing: 1.5px !important;
+}
+main > .benefit-grid .benefit-content h3 {
+  color: #26382d !important;
+  font-size: 26px !important;
+  line-height: 1.22 !important;
+  margin: 17px 0 12px !important;
+}
+main > .benefit-grid .benefit-content h3 em {
+  color: #247247 !important;
+}
+main > .benefit-grid .benefit-content p {
+  color: #6a786f !important;
+  font-size: 14px !important;
+  line-height: 1.85 !important;
+}
+main > .how-section {
+  background: #173f2d !important;
+  padding: 116px 0 !important;
+}
+main > .how-section .how-layout {
+  width: min(1200px, calc(100% - 80px)) !important;
+  grid-template-columns: .92fr 1.08fr !important;
+  gap: 100px !important;
+}
+main > .how-section .how-intro h2 {
+  color: #fff !important;
+  font-size: clamp(38px, 4vw, 52px) !important;
+  line-height: 1.12 !important;
+  letter-spacing: -1.8px !important;
+}
+main > .how-section .how-intro h2 em { color: #c9e5d0 !important; }
+main > .how-section .how-intro > p {
+  color: rgba(255,255,255,.78) !important;
+  font-size: 15px !important;
+  line-height: 1.9 !important;
+}
+main > .how-section .how-visual {
+  max-width: 100% !important;
+  height: 250px !important;
+  border-radius: 20px !important;
+  margin-top: 34px !important;
+}
+main > .how-section .food-coupon { display: none !important; }
+main > .how-section .step {
+  grid-template-columns: 44px minmax(0,1fr) !important;
+  gap: 18px !important;
+  padding: 27px 0 !important;
+}
+main > .how-section .step-no { color: #c9e5d0 !important; font-size: 12px !important; }
+main > .how-section .step h3 { color: #fff !important; font-size: 18px !important; }
+main > .how-section .step p { color: rgba(255,255,255,.72) !important; font-size: 14px !important; line-height: 1.8 !important; }
+main > .how-section .step-arrow { display: none !important; }
+main > .how-section .how-trust-note {
+  padding: 19px 21px !important;
+  border: 1px solid rgba(255,255,255,.22) !important;
+  border-radius: 15px !important;
+  background: rgba(255,255,255,.07) !important;
+  font-size: 13px !important;
+  line-height: 1.8 !important;
+}
+main > .merchant-section {
+  padding: 118px 0 !important;
+  background: #f6f8f5 !important;
+  border: 0 !important;
+}
+main > .merchant-section .merchant-layout {
+  width: min(1200px, calc(100% - 80px)) !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 90px !important;
+}
+main > .merchant-section .merchant-photo {
+  height: 570px !important;
+  border-radius: 22px !important;
+  overflow: hidden !important;
+  box-shadow: none !important;
+}
+main > .merchant-section .merchant-photo img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+main > .merchant-section .merchant-copy h2 {
+  color: #26382d !important;
+  font-size: clamp(38px, 4vw, 52px) !important;
+  line-height: 1.12 !important;
+  letter-spacing: -1.8px !important;
+}
+main > .merchant-section .merchant-copy h2 em { color: #247247 !important; }
+main > .merchant-section .merchant-copy > p {
+  color: #68776d !important;
+  font-size: 15px !important;
+  line-height: 1.9 !important;
+}
+main > .merchant-section .merchant-points {
+  border-color: #dce6dd !important;
+  margin: 32px 0 !important;
+}
+main > .merchant-section .merchant-points div {
+  padding: 19px 0 !important;
+  border-color: #dce6dd !important;
+}
+main > .merchant-section .merchant-points b { color: #28764a !important; font-size: 12px !important; }
+main > .merchant-section .merchant-points span { color: #52665a !important; font-size: 14px !important; }
+main > .merchant-section .btn-primary {
+  background: #176b3d !important;
+  color: #fff !important;
+  box-shadow: none !important;
+  padding: 17px 25px !important;
+  font-size: 13px !important;
+}
+main > .faq-section#faq {
+  width: min(1120px, calc(100% - 80px)) !important;
+  grid-template-columns: .75fr 1.25fr !important;
+  gap: 100px !important;
+  padding: 126px 0 !important;
+}
+main > .faq-section .faq-heading h2 {
+  color: #26382d !important;
+  font-size: clamp(38px, 4vw, 50px) !important;
+  line-height: 1.12 !important;
+}
+main > .faq-section .faq-heading h2 em { color: #247247 !important; }
+main > .faq-section .faq-heading > p {
+  color: #6c7b71 !important;
+  font-size: 14px !important;
+}
+main > .faq-section .faq-list { border-top: 1px solid #dfe8e1 !important; }
+main > .faq-section .faq-item { border-color: #dfe8e1 !important; }
+main > .faq-section .faq-item summary {
+  padding: 23px 0 !important;
+  color: #2b3c31 !important;
+  font-size: 15px !important;
+}
+main > .faq-section .faq-item summary b {
+  width: 30px !important;
+  height: 30px !important;
+  display: grid !important;
+  place-items: center !important;
+  border-radius: 50% !important;
+  background: #edf5ef !important;
+  color: #247247 !important;
+}
+main > .faq-section .faq-item p {
+  color: #69786e !important;
+  font-size: 14px !important;
+  line-height: 1.85 !important;
+}
+main > .reg-section {
+  background: #f1f6f1 !important;
+  padding-top: 112px !important;
+  padding-bottom: 120px !important;
+}
+main > .reg-section .reg-heading h2 {
+  color: #26382d !important;
+  font-size: clamp(38px, 4vw, 50px) !important;
+}
+main > .reg-section .reg-heading h2 em { color: #247247 !important; }
+main > .reg-section .reg-card {
+  border: 1px solid #dfe8e1 !important;
+  border-radius: 22px !important;
+  box-shadow: 0 20px 55px rgba(27,57,37,.08) !important;
+}
+main > .join-section {
+  padding: 70px 0 !important;
+  background: #173f2d !important;
+}
+main > .join-section .join-inner {
+  display: flex !important;
+  justify-content: space-between !important;
+  gap: 48px !important;
+  align-items: center !important;
+}
+main > .join-section .join-inner h2 {
+  color: #fff !important;
+  font-size: clamp(30px, 3.2vw, 42px) !important;
+}
+main > .join-section .join-inner h2 em { color: #c9e5d0 !important; }
+main > .join-section .join-inner p {
+  color: rgba(255,255,255,.76) !important;
+  font-size: 14px !important;
+}
+main > .join-section .btn-light {
+  background: #f3c86b !important;
+  color: #26382d !important;
+  padding: 17px 24px !important;
+}
+main > footer { background: #fbfcfa !important; }
+main > footer .footer-main { border-color: #e3ebe4 !important; padding: 32px 0 !important; }
+main > footer .footer-main nav { color: #617267 !important; font-size: 13px !important; }
+main > footer .footer-bottom { color: #87938a !important; font-size: 11px !important; }
+
+@media (max-width: 700px) {
+  main > .intro#community {
+    width: calc(100% - 40px) !important;
+    padding: 78px 0 32px !important;
+    text-align: left;
+  }
+  main > .intro#community .intro-heading { margin-bottom: 20px; }
+  main > .intro#community .intro-heading h2 {
+    font-size: 38px !important;
+    letter-spacing: -1.5px !important;
+  }
+  main > .intro#community .intro-heading .eyebrow { justify-content: flex-start; }
+  main > .intro#community .intro-copy { margin: 0; }
+  main > .benefit-grid[aria-label="Quyền lợi thành viên"] {
+    width: calc(100% - 40px) !important;
+    grid-template-columns: 1fr !important;
+    gap: 18px !important;
+    padding-bottom: 76px !important;
+  }
+  main > .benefit-grid .benefit-image { height: 215px !important; flex-basis: 215px !important; }
+  main > .benefit-grid .benefit-content { padding: 23px 23px 27px !important; }
+  main > .how-section { padding: 76px 0 !important; }
+  main > .how-section .how-layout {
+    width: calc(100% - 40px) !important;
+    grid-template-columns: 1fr !important;
+    gap: 36px !important;
+  }
+  main > .how-section .how-intro h2 { font-size: 36px !important; }
+  main > .how-section .how-visual { height: 190px !important; }
+  main > .merchant-section { padding: 76px 0 !important; }
+  main > .merchant-section .merchant-layout {
+    width: calc(100% - 40px) !important;
+    grid-template-columns: 1fr !important;
+    gap: 30px !important;
+  }
+  main > .merchant-section .merchant-photo { height: 285px !important; }
+  main > .merchant-section .merchant-copy h2 { font-size: 37px !important; }
+  main > .faq-section#faq {
+    width: calc(100% - 40px) !important;
+    grid-template-columns: 1fr !important;
+    gap: 26px !important;
+    padding: 78px 0 !important;
+  }
+  main > .faq-section .faq-heading h2 { font-size: 38px !important; }
+  main > .reg-section { padding: 76px 20px 82px !important; }
+  main > .reg-section .reg-heading h2 { font-size: 36px !important; }
+  main > .join-section { padding: 50px 0 !important; }
+  main > .join-section .join-inner {
+    align-items: flex-start !important;
+    flex-direction: column !important;
+    gap: 20px !important;
+  }
+}
+
+
+/* V3 — fewer containers, compact mobile-first editorial layout.
+   The navigation, hero and feature ribbon above section 2 are intentionally untouched. */
+main > .intro#community {
+  width: min(1160px, calc(100% - 80px)) !important;
+  display: grid !important;
+  grid-template-columns: 1fr .9fr !important;
+  align-items: center !important;
+  gap: 42px !important;
+  padding: 54px 58px !important;
+  margin: 38px auto 34px !important;
+  text-align: left !important;
+  background: #f3f7f1 !important;
+  border-radius: 24px !important;
+}
+main > .intro#community .intro-heading,
+main > .intro#community .intro-copy { max-width: none !important; margin: 0 !important; }
+main > .intro#community .intro-heading h2 {
+  font-size: clamp(34px, 4vw, 48px) !important;
+  line-height: 1.12 !important;
+  margin-top: 14px !important;
+}
+main > .intro#community .intro-copy p { font-size: 14px !important; line-height: 1.75 !important; margin-bottom: 14px !important; }
+
+main > .benefit-grid[aria-label="Quyền lợi thành viên"] {
+  width: min(1160px, calc(100% - 80px)) !important;
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 0 !important;
+  padding: 0 !important;
+  margin: 0 auto 88px !important;
+  background: #fff !important;
+  border: 1px solid #e8eee8 !important;
+  border-radius: 22px !important;
+  overflow: hidden !important;
+  box-shadow: none !important;
+}
+main > .benefit-grid .benefit-card {
+  display: flex !important;
+  flex-direction: column !important;
+  min-width: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  overflow: hidden !important;
+}
+main > .benefit-grid .benefit-card + .benefit-card { border-left: 1px solid #e8eee8 !important; }
+main > .benefit-grid .benefit-image { height: 150px !important; flex: 0 0 150px !important; }
+main > .benefit-grid .benefit-content { padding: 20px 21px 23px !important; }
+main > .benefit-grid .benefit-content h3 { font-size: 21px !important; margin: 10px 0 8px !important; }
+main > .benefit-grid .benefit-content p { font-size: 12px !important; line-height: 1.65 !important; }
+
+main > .how-section { padding: 78px 0 !important; }
+main > .how-section .how-layout { gap: 64px !important; }
+main > .how-section .how-visual { display: none !important; }
+main > .how-section .how-intro h2 { font-size: clamp(32px, 3.4vw, 42px) !important; }
+main > .how-section .step { padding: 18px 0 !important; }
+main > .how-section .how-trust-note {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  border-top: 1px solid rgba(255,255,255,.24) !important;
+  padding: 16px 0 0 !important;
+  margin-top: 12px !important;
+}
+
+main > .merchant-section { padding: 82px 0 !important; }
+main > .merchant-section .merchant-layout { gap: 64px !important; }
+main > .merchant-section .merchant-photo { height: 450px !important; border-radius: 16px !important; }
+main > .merchant-section .merchant-points { margin: 22px 0 26px !important; }
+main > .merchant-section .merchant-points div { padding: 13px 0 !important; }
+
+main > .faq-section#faq { padding: 86px 0 !important; gap: 72px !important; }
+main > .faq-section .faq-item summary { padding: 18px 0 !important; }
+main > .faq-section .faq-item summary b {
+  width: auto !important; height: auto !important;
+  display: inline !important; background: transparent !important;
+  border-radius: 0 !important; font-size: 20px !important;
+}
+
+main > .reg-section { padding-top: 78px !important; padding-bottom: 84px !important; }
+main > .reg-section .reg-card { box-shadow: none !important; border-radius: 16px !important; }
+main > .join-section { padding: 48px 0 !important; }
+main > .join-section .join-inner { gap: 28px !important; }
+main > footer .footer-main { padding: 25px 0 !important; }
+
+@media (max-width: 700px) {
+  main > .intro#community {
+    width: calc(100% - 36px) !important;
+    display: block !important;
+    padding: 25px 23px 24px !important;
+    margin: 30px auto 22px !important;
+    border-radius: 17px !important;
+  }
+  main > .intro#community .intro-heading { margin-bottom: 12px !important; }
+  main > .intro#community .intro-heading h2 {
+    font-size: 29px !important;
+    line-height: 1.14 !important;
+    letter-spacing: -.9px !important;
+    margin-top: 9px !important;
+  }
+  main > .intro#community .intro-heading .eyebrow { font-size: 9px !important; }
+  main > .intro#community .intro-copy p { font-size: 12px !important; line-height: 1.65 !important; }
+  main > .intro#community .under-link { font-size: 11px !important; }
+
+  main > .benefit-grid[aria-label="Quyền lợi thành viên"] {
+    width: calc(100% - 36px) !important;
+    grid-template-columns: 1fr !important;
+    margin-bottom: 54px !important;
+    border-radius: 17px !important;
+  }
+  main > .benefit-grid .benefit-card {
+    display: grid !important;
+    grid-template-columns: 104px minmax(0, 1fr) !important;
+    align-items: center !important;
+    gap: 0 !important;
+    padding: 13px !important;
+  }
+  main > .benefit-grid .benefit-card + .benefit-card {
+    border-left: 0 !important;
+    border-top: 1px solid #e8eee8 !important;
+  }
+  main > .benefit-grid .benefit-image {
+    width: 92px !important; height: 92px !important;
+    min-height: 0 !important; flex: none !important;
+    border-radius: 11px !important;
+  }
+  main > .benefit-grid .benefit-content { padding: 4px 2px 4px 12px !important; }
+  main > .benefit-grid .card-index { font-size: 8px !important; letter-spacing: .8px !important; }
+  main > .benefit-grid .benefit-content h3 {
+    font-size: 17px !important; line-height: 1.18 !important;
+    margin: 5px 0 !important; letter-spacing: -.3px !important;
+  }
+  main > .benefit-grid .benefit-content p { font-size: 10px !important; line-height: 1.5 !important; }
+
+  main > .how-section { padding: 58px 0 !important; }
+  main > .how-section .how-layout { width: calc(100% - 40px) !important; gap: 24px !important; }
+  main > .how-section .how-intro h2 { font-size: 29px !important; margin: 12px 0 !important; }
+  main > .how-section .how-intro > p { font-size: 12px !important; line-height: 1.65 !important; }
+  main > .how-section .step { grid-template-columns: 28px minmax(0,1fr) !important; gap: 10px !important; padding: 14px 0 !important; }
+  main > .how-section .step h3 { font-size: 14px !important; margin-bottom: 3px !important; }
+  main > .how-section .step p { font-size: 11px !important; line-height: 1.55 !important; }
+  main > .how-section .how-trust-note { font-size: 11px !important; line-height: 1.6 !important; }
+
+  main > .merchant-section { padding: 56px 0 !important; }
+  main > .merchant-section .merchant-layout { width: calc(100% - 40px) !important; gap: 22px !important; }
+  main > .merchant-section .merchant-photo { height: 210px !important; border-radius: 13px !important; }
+  main > .merchant-section .merchant-copy h2 { font-size: 29px !important; margin: 12px 0 !important; }
+  main > .merchant-section .merchant-copy > p { font-size: 12px !important; line-height: 1.65 !important; }
+  main > .merchant-section .merchant-points { margin: 15px 0 20px !important; }
+  main > .merchant-section .merchant-points div { grid-template-columns: 27px 1fr !important; gap: 8px !important; padding: 10px 0 !important; }
+  main > .merchant-section .merchant-points span { font-size: 11px !important; line-height: 1.5 !important; }
+
+  main > .faq-section#faq { width: calc(100% - 40px) !important; padding: 58px 0 !important; gap: 18px !important; }
+  main > .faq-section .faq-heading h2 { font-size: 29px !important; }
+  main > .faq-section .faq-heading > p { font-size: 11px !important; margin-top: 8px !important; }
+  main > .faq-section .faq-item summary { font-size: 12px !important; padding: 14px 0 !important; }
+  main > .faq-section .faq-item p { font-size: 11px !important; line-height: 1.65 !important; padding-bottom: 14px !important; }
+
+  main > .reg-section { padding: 58px 18px 64px !important; }
+  main > .reg-section .reg-heading h2 { font-size: 29px !important; }
+  main > .reg-section .reg-heading > p { font-size: 12px !important; }
+  main > .reg-section .reg-form-wrap { padding: 20px 16px 22px !important; }
+  main > .join-section { padding: 34px 0 !important; }
+  main > .join-section .join-inner { width: calc(100% - 40px) !important; gap: 13px !important; }
+  main > .join-section .join-inner h2 { font-size: 23px !important; }
+  main > .join-section .join-inner p { font-size: 11px !important; line-height: 1.6 !important; }
+  main > footer .footer-main { gap: 12px !important; }
+  main > footer .footer-main nav { gap: 12px 18px !important; font-size: 11px !important; }
+  main > footer .footer-bottom { font-size: 9px !important; }
+}
+
+
+/* Mobile Hero CTA placement: overlay at the TOP of the artwork, not after it. */
+@media (max-width: 700px) {
+  .hero-copy .hero-actions { display: none !important; }
+  main .mobile-hero-art {
+    display: block !important;
+    position: relative !important;
+    width: 100% !important;
+    overflow: hidden !important;
+    line-height: 0 !important;
+  }
+  main .mobile-hero-art > img {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+  }
+  main .mobile-hero-art .mobile-hero-overlay-actions {
+    position: absolute !important;
+    top: 0 !important;
+    bottom: auto !important;
+    left: 14px !important;
+    right: 14px !important;
+    z-index: 20 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    gap: 7px !important;
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1 !important;
+  }
+  main .mobile-hero-art .mobile-hero-cta {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 32px !important;
+    padding: 7px 11px !important;
+    border-radius: 22px !important;
+    font-size: 10px !important;
+    line-height: 1 !important;
+    font-weight: 700 !important;
+    white-space: nowrap !important;
+    box-shadow: 0 3px 12px rgba(18,47,28,.16) !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  main .mobile-hero-art .mobile-hero-cta-primary {
+    color: #fff !important;
+    background: rgba(8,124,62,.94) !important;
+  }
+  main .mobile-hero-art .mobile-hero-cta-primary span { margin-left: 5px !important; }
+  main .mobile-hero-art .mobile-hero-cta-secondary {
+    color: #17452d !important;
+    background: rgba(255,255,255,.91) !important;
+    border: 1px solid rgba(255,255,255,.75) !important;
+  }
+}
