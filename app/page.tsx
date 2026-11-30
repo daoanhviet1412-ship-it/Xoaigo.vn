@@ -66,7 +66,7 @@ export default function Home() {
           <a href="#faq">Hỏi đáp</a>
         </nav>
         <div className="nav-actions">
-          <label className="location-pill location-picker"><span>⌖</span><select aria-label="Chọn thành phố" value={city} onChange={(event) => setCity(event.target.value)}><option>Đà Nẵng</option><option disabled>Hà Nội · Sắp triển khai</option><option disabled>Hồ Chí Minh · Sắp triển khai</option></select><b>⌄</b></label>
+          <label className="location-pill location-picker"><span>⌖</span><select aria-label="Chọn thành phố" value={city} onChange={(event) => setCity(event.target.value)}><option>Đà Nẵng</option></select><b>⌄</b></label>
           <a className="nav-cta" href="#system">Đăng ký đối tác cửa hàng</a>
         </div>
       </header>
