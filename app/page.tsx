@@ -16,12 +16,15 @@ const steps = [
 ];
 
 const faqs = [
-  ["Xoài Go là gì?", "Xoài Go là nền tảng kết nối người tiêu dùng với cửa hàng địa phương thông qua ưu đãi thành viên và hoạt động mua chung."],
-  ["Tham gia Xoài Go có mất phí không?", "Mô hình thành viên đang được hoàn thiện với mức phí dự kiến 30.000 đồng mỗi tháng. Mức phí, quyền lợi và thời điểm áp dụng chính thức sẽ được công bố trước khi mở đăng ký."],
-  ["Xoài Go có trực tiếp bán hàng hay giữ tiền không?", "Định hướng vận hành là kết nối nhu cầu và cửa hàng. Khách hàng thanh toán trực tiếp cho cửa hàng; Xoài Go không đứng ra giữ tiền thanh toán của khách."],
-  ["Mua chung hoạt động như thế nào?", "Một chương trình sẽ nêu rõ sản phẩm, giá, số lượng tối thiểu (nếu có), thời hạn gom đơn, cách nhận hàng và điều kiện áp dụng. Chỉ tham gia khi bạn đã xem và đồng ý các thông tin đó."],
-  ["Cửa hàng tham gia được lợi gì?", "Cửa hàng có thêm kênh tiếp cận khách hàng, giới thiệu ưu đãi và thử nghiệm gom nhu cầu để tối ưu việc nhập hàng hoặc triển khai chương trình bán hàng."],
-  ["Xoài Go đã hoạt động chính thức chưa?", "Website hiện giới thiệu mô hình và định hướng của Xoài Go. Nền tảng đang trong giai đoạn hoàn thiện; các cửa hàng, ưu đãi và chương trình thực tế sẽ được công bố khi sẵn sàng."],
+  ["Xoài Go là gì?", "Xoài Go là nền tảng tiêu dùng địa phương kết nối người mua với cửa hàng và nhà cung cấp. Nền tảng hướng đến việc giúp người dùng khám phá ưu đãi, tham gia các chương trình mua chung và tiếp cận dịch vụ quanh mình."],
+  ["Xoài Go đang triển khai ở đâu?", "Giai đoạn mở màn tập trung tại Đà Nẵng, ưu tiên xây dựng mạng lưới cửa hàng chủ lực trước khi mở rộng cộng đồng người dùng. Các địa phương khác chỉ được công bố khi có chương trình và đối tác thực tế."],
+  ["Đăng ký quan tâm có mất phí không?", "Việc để lại thông tin quan tâm trong giai đoạn này không phải là giao dịch mua hàng hay cam kết trả phí. Mọi khoản phí và quyền lợi thành viên (nếu áp dụng) sẽ được thông báo rõ ràng trước khi người dùng đăng ký hoặc sử dụng."],
+  ["Xoài Go có trực tiếp bán hàng hoặc giữ tiền thanh toán không?", "Theo mô hình hiện tại, cửa hàng là bên trực tiếp bán hàng hoặc cung cấp dịch vụ và nhận thanh toán từ khách. Xoài Go không trực tiếp thu, giữ hoặc chi hộ tiền thanh toán cho giao dịch giữa khách hàng và cửa hàng."],
+  ["Mua chung hoạt động như thế nào?", "Mỗi chương trình mua chung sẽ công bố cụ thể sản phẩm hoặc dịch vụ, giá, số lượng, thời hạn, cách nhận hàng và điều kiện tham gia. Chỉ những chương trình được hiển thị trạng thái đang mở trên ứng dụng mới tiếp nhận đăng ký."],
+  ["Ưu đãi và điểm thưởng được tính thế nào?", "Mức ưu đãi, điều kiện áp dụng, thời hạn và cách ghi nhận hoặc sử dụng điểm (nếu có) được công bố theo từng chương trình. Người dùng nên xem thông tin chi tiết trên ứng dụng trước khi xác nhận sử dụng; không có một tỷ lệ ưu đãi chung áp dụng cho mọi cửa hàng."],
+  ["Cửa hàng tham gia Xoài Go được lợi gì?", "Cửa hàng có thêm kênh giới thiệu sản phẩm, dịch vụ đến cộng đồng khách hàng địa phương và có thể thử nghiệm chương trình ưu đãi hoặc mua chung. Phí hợp tác, mức hỗ trợ và cách đối soát sẽ được thỏa thuận, công bố rõ với từng đối tác trước khi triển khai."],
+  ["Ai chịu trách nhiệm về hàng hóa và dịch vụ?", "Cửa hàng trực tiếp cung cấp hàng hóa hoặc dịch vụ chịu trách nhiệm về chất lượng, giá bán, hóa đơn, giao nhận, đổi trả và bảo hành theo quy định áp dụng. Xoài Go tiếp nhận phản ánh liên quan đến nền tảng và phối hợp với cửa hàng xử lý theo quy định và thỏa thuận của các bên."],
+  ["Xoài Go đã hoạt động chính thức chưa?", "Xoài Go đang trong giai đoạn hoàn thiện và thử nghiệm, tập trung kết nối các cửa hàng đầu tiên tại Đà Nẵng. Quyền lợi hoặc giao dịch chỉ được xem là khả dụng khi chương trình cụ thể được công bố trên ứng dụng cùng đầy đủ điều kiện áp dụng."],
 ];
 
 export default function Home() {
@@ -63,7 +66,7 @@ export default function Home() {
           <a href="#faq">Hỏi đáp</a>
         </nav>
         <div className="nav-actions">
-          <label className="location-pill location-picker"><span>⌖</span><select aria-label="Chọn thành phố" value={city} onChange={(event) => setCity(event.target.value)}><option>Đà Nẵng</option><option>Hà Nội</option><option>Hồ Chí Minh</option></select><b>⌄</b></label>
+          <label className="location-pill location-picker"><span>⌖</span><select aria-label="Chọn thành phố" value={city} onChange={(event) => setCity(event.target.value)}><option>Đà Nẵng</option><option disabled>Hà Nội · Sắp triển khai</option><option disabled>Hồ Chí Minh · Sắp triển khai</option></select><b>⌄</b></label>
           <button className="nav-cta" type="button" onClick={() => setShowAppPicker(true)}>Đăng ký sớm</button>
         </div>
       </header>
@@ -72,14 +75,14 @@ export default function Home() {
         <div className="hero-copy">
           <div className="eyebrow"><i/> CỘNG ĐỒNG TIÊU DÙNG {city.toUpperCase()}</div>
           <h1>Cùng nhau<br/><em>mua tốt hơn.</em></h1>
-          <p className="hero-lead"><strong>Ưu đãi</strong> tại các quán ngon quanh bạn,<br className="desktop-break"/> mua chung giá tốt, và nhiều đặc quyền<br className="desktop-break"/> chỉ dành riêng cho thành viên <strong>Xoài Go.</strong></p>
+          <p className="hero-lead">Khám phá <strong>ưu đãi</strong> từ cửa hàng địa phương,<br className="desktop-break"/> tham gia chương trình mua chung khi được mở,<br className="desktop-break"/> cùng xây cộng đồng tiêu dùng <strong>Xoài Go.</strong></p>
           <div className="hero-actions">
             <button className="btn btn-primary" type="button" onClick={() => setShowAppPicker(true)}>Đăng ký sớm <span>→</span></button>
             <a className="btn btn-soft" href="#community">Khám phá ưu đãi</a>
           </div>
           <div className="hero-stats desktop-hero-stats">
-            <div><strong>1.000.000+</strong><span>Mục tiêu thành viên</span></div>
-            <div><strong>50.000+</strong><span>Mục tiêu quán đối tác</span></div>
+            <div><strong>1.000.000+</strong><span>Mục tiêu dài hạn</span></div>
+            <div><strong>50.000+</strong><span>Mục tiêu dài hạn</span></div>
             <div><strong>Cùng nhau</strong><span>Phát triển mỗi ngày</span></div>
           </div>
         </div>
@@ -98,9 +101,9 @@ export default function Home() {
         <div><strong>Cùng nhau</strong><span>Phát triển mỗi ngày</span></div>
       </div>
       <section className="feature-ribbon wrap">
-        <article><span className="feature-icon">♜</span><div><b>Ưu đãi quán quen</b><small>Giảm giá và đặc quyền<br/>chỉ dành cho thành viên</small></div></article>
-        <article><span className="feature-icon">🛒</span><div><b>Mua chung giá tốt</b><small>Gom nhu cầu, nhập sỉ,<br/>chi phí hợp lý hơn</small></div></article>
-        <article><span className="feature-icon">▤</span><div><b>Khám phá quanh bạn</b><small>Nhiều quán ngon<br/>ngay trong khu vực</small></div></article>
+        <article><span className="feature-icon">♜</span><div><b>Ưu đãi quán quen</b><small>Ưu đãi theo điều kiện<br/>của từng cửa hàng</small></div></article>
+        <article><span className="feature-icon">🛒</span><div><b>Mua chung giá tốt</b><small>Gom nhu cầu theo<br/>từng chương trình</small></div></article>
+        <article><span className="feature-icon">▤</span><div><b>Khám phá quanh bạn</b><small>Ưu tiên cửa hàng<br/>tại Đà Nẵng</small></div></article>
         <article><span className="feature-icon">♟</span><div><b>Cộng đồng tiêu dùng</b><small>Cùng nhau mua tốt hơn<br/>mỗi ngày</small></div></article>
       </section>
       <section className="benefit-section-frame wrap">
@@ -119,16 +122,16 @@ export default function Home() {
         </article>
         <article className="benefit-card benefit-green">
           <div className="benefit-image"><img src="https://cdn.jsdelivr.net/gh/daoanhviet1412-ship-it/Xoaigo.vn@main/public/Giao%20di%CC%A3ch%20tha%CC%82n%20thie%CC%A3%CC%82n%20be%CC%82n%20ca%CC%82%CC%80u%20Ro%CC%82%CC%80ng.png" alt="Thực phẩm tươi tại cửa hàng"/></div>
-          <div className="benefit-content"><span className="card-index">03 / CONSUMER RIGHTS</span><h3>Bảo vệ<br/><em>quyền lợi tiêu dùng.</em></h3><p>Minh bạch thông tin giá và điều kiện giao dịch; ghi nhận phản hồi, hỗ trợ kết nối với cửa hàng khi có vấn đề phát sinh.</p></div>
+          <div className="benefit-content"><span className="card-index">03 / CONSUMER RIGHTS</span><h3>Rõ giá,<br/><em>rõ điều kiện.</em></h3><p>Thông tin ưu đãi, thời hạn và điều kiện được công bố theo từng chương trình; người dùng có kênh gửi phản hồi khi cần hỗ trợ.</p></div>
         </article>
       </section>
       </section>
 
-      <section className="merchant-section" id="merchant"><div className="wrap merchant-layout"><div className="merchant-photo"><img src="https://i.ibb.co/pvKYRDNQ/Bu-a-to-i-a-m-cu-ng-du-o-i-e-n-ma-y.png" alt="Nữ nhân viên Việt Nam đứng tại quầy cà phê, chào khách; phía sau là kệ cà phê và bảng menu"/></div><div className="merchant-copy"><span className="eyebrow">DÀNH CHO CỬA HÀNG ĐỊA PHƯƠNG</span><h2>Khách hàng mới.<br/><em>Cơ hội phát triển mới.</em></h2><p>Xoài Go mong muốn đồng hành cùng những cửa hàng có sản phẩm và dịch vụ tốt, muốn tiếp cận cộng đồng khách hàng gần mình hơn.</p><div className="merchant-points"><div><b>01</b><span>Tiếp cận khách hàng trong cộng đồng Xoài Go</span></div><div><b>02</b><span>Truyền thông và quảng bá cửa hàng, sản phẩm, dịch vụ đến người tiêu dùng</span></div><div><b>03</b><span>Đồng hành cùng phát triển thông qua kết nối nhu cầu và cơ hội kinh doanh</span></div></div><a className="btn btn-primary" href="https://datmon-shop.vercel.app" target="_blank" rel="noreferrer">Dành cho quán <span>↗</span></a></div></div></section>
+      <section className="merchant-section" id="merchant"><div className="wrap merchant-layout"><div className="merchant-photo"><img src="https://i.ibb.co/pvKYRDNQ/Bu-a-to-i-a-m-cu-ng-du-o-i-e-n-ma-y.png" alt="Nữ nhân viên Việt Nam đứng tại quầy cà phê, chào khách; phía sau là kệ cà phê và bảng menu"/></div><div className="merchant-copy"><span className="eyebrow">DÀNH CHO CỬA HÀNG ĐỊA PHƯƠNG</span><h2>Khách hàng mới.<br/><em>Cơ hội phát triển mới.</em></h2><p>Trong giai đoạn mở màn tại Đà Nẵng, Xoài Go ưu tiên kết nối các cửa hàng chủ lực, có sản phẩm và dịch vụ tốt, sẵn sàng thử nghiệm cách tiếp cận khách hàng địa phương hiệu quả hơn.</p><div className="merchant-points"><div><b>01</b><span>Tiếp cận khách hàng trong cộng đồng Xoài Go</span></div><div><b>02</b><span>Truyền thông và quảng bá cửa hàng, sản phẩm, dịch vụ đến người tiêu dùng</span></div><div><b>03</b><span>Đồng hành cùng phát triển thông qua kết nối nhu cầu và cơ hội kinh doanh</span></div></div><a className="btn btn-primary" href="https://datmon-shop.vercel.app" target="_blank" rel="noreferrer">Dành cho quán <span>↗</span></a></div></div></section>
 
-      <section className="faq-section wrap" id="faq"><div className="faq-heading"><span className="eyebrow">BẠN CÓ THỂ ĐANG THẮC MẮC</span><h2>Hỏi nhanh,<br/><em>hiểu rõ về Xoài.</em></h2><p>Những nguyên tắc cốt lõi trong mô hình Xoài Go.</p></div><div className="faq-list">{faqs.map(([q, a], i) => <details key={q} className="faq-item"><summary><span>{q}</span><b>+</b></summary><p>{a}</p></details>)}</div></section>
+      <section className="faq-section wrap" id="faq"><div className="faq-heading"><span className="eyebrow">BẠN CÓ THỂ ĐANG THẮC MẮC</span><h2>Hỏi nhanh,<br/><em>hiểu rõ về Xoài.</em></h2><p>Thông tin về phạm vi triển khai, giao dịch, ưu đãi và trách nhiệm của các bên.</p></div><div className="faq-list">{faqs.map(([q, a], i) => <details key={q} className="faq-item"><summary><span>{q}</span><b>+</b></summary><p>{a}</p></details>)}</div></section>
 
-      <section className="join-section" id="join"><div className="wrap join-inner"><div><span className="eyebrow light">XOÀI GO · ĐÀ NẴNG</span><h2>Cùng nhau mua tốt hơn.<br/><em>Bắt đầu từ những điều gần gũi.</em></h2><p>Xoài đang hoàn thiện nền tảng và kết nối những cửa hàng đầu tiên. Hẹn gặp bạn trong cộng đồng.</p></div><a className="btn btn-light" href="https://datmon-shop.vercel.app" target="_blank" rel="noreferrer">Dành cho quán <span>↗</span></a></div></section>
+      <section className="join-section" id="join"><div className="wrap join-inner"><div><span className="eyebrow light">XOÀI GO · ĐÀ NẴNG</span><h2>Cùng nhau mua tốt hơn.<br/><em>Bắt đầu từ những điều gần gũi.</em></h2><p>Xoài Go đang tập trung xây dựng mạng lưới cửa hàng đầu tiên tại Đà Nẵng. Khi có đối tác và chương trình đủ điều kiện, cộng đồng người dùng sẽ được mở rộng theo từng khu vực.</p></div><a className="btn btn-light" href="https://datmon-shop.vercel.app" target="_blank" rel="noreferrer">Dành cho quán <span>↗</span></a></div></section>
 
       <footer><div className="wrap footer-main"><a className="brand footer-brand" href="#"><img className="brand-primary" src="/xoai-logo.svg" alt="Xoài Go — Cùng nhau mua tốt hơn." /></a><div className="footer-tagline">Cùng nhau mua tốt hơn.</div><nav><a href="#how">Cách hoạt động</a><a href="#merchant">Đối tác</a><a href="#faq">Hỏi đáp</a></nav></div><div className="wrap footer-bottom"><span>© 2026 Xoài Go. Đang trong giai đoạn hoàn thiện nền tảng.</span><span>Made for local communities <b>✳</b></span></div></footer>
     </main>
