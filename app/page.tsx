@@ -78,8 +78,8 @@ export default function Home() {
             <a className="btn btn-soft" href="#community">Khám phá ưu đãi</a>
           </div>
           <div className="hero-stats desktop-hero-stats">
-            <div><strong>1.000</strong><span>Mục tiêu thành viên đầu tiên</span></div>
-            <div><strong>50</strong><span>Mục tiêu quán đối tác</span></div>
+            <div><strong>1.000.000+</strong><span>Mục tiêu thành viên</span></div>
+            <div><strong>50.000+</strong><span>Mục tiêu quán đối tác</span></div>
             <div><strong>Cùng nhau</strong><span>Phát triển mỗi ngày</span></div>
           </div>
         </div>
@@ -93,8 +93,8 @@ export default function Home() {
         </div>
       </div>
       <div className="hero-stats mobile-hero-stats">
-        <div><strong>1.000</strong><span>Mục tiêu thành viên</span></div>
-        <div><strong>50</strong><span>Mục tiêu quán đối tác</span></div>
+        <div><strong>1.000.000+</strong><span>Mục tiêu thành viên</span></div>
+        <div><strong>50.000+</strong><span>Mục tiêu quán đối tác</span></div>
         <div><strong>Cùng nhau</strong><span>Phát triển mỗi ngày</span></div>
       </div>
       <section className="feature-ribbon wrap">
