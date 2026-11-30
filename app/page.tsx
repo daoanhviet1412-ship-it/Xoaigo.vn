@@ -61,7 +61,7 @@ export default function Home() {
           <a className="active" href="#">Trang chủ</a>
           <a href="https://datmon-user.vercel.app" target="_blank" rel="noreferrer">Ứng dụng khách hàng</a>
           <a href="#community">Hệ thống quyền lợi</a>
-          <a href="#merchant">Khám phá quán</a>
+          <a href="https://datmon-user.vercel.app/map" target="_blank" rel="noreferrer">Khám phá quán</a>
           <a href="#merchant">Dành cho đối tác</a>
           <a href="#faq">Hỏi đáp</a>
         </nav>
