@@ -60,7 +60,7 @@ export default function Home() {
         <nav aria-label="Điều hướng chính">
           <a className="active" href="#">Trang chủ</a>
           <a href="https://datmon-user.vercel.app" target="_blank" rel="noreferrer">Đặt đồ ăn</a>
-          <a href="#how">Mua chung</a>
+          <a href="#community">Mua chung</a>
           <a href="#merchant">Khám phá quán</a>
           <a href="#merchant">Dành cho đối tác</a>
           <a href="#faq">Hỏi đáp</a>
@@ -109,7 +109,7 @@ export default function Home() {
       <section className="benefit-section-frame wrap">
       <section className="intro wrap" id="community">
         <div className="intro-heading"><span className="eyebrow">KHÔNG CHỈ LÀ MỘT ỨNG DỤNG ƯU ĐÃI</span><h2>Một cộng đồng nhỏ,<br/><em>thêm nhiều giá trị lớn.</em></h2></div>
-        <div className="intro-copy"><p>Mỗi ngày chúng ta đều mua thực phẩm, ăn uống và sử dụng dịch vụ quanh nơi mình sống. Xoài Go muốn làm cho những giao dịch quen thuộc ấy trở nên có lợi hơn — bằng cách kết nối đúng người mua với đúng cửa hàng.</p><a className="under-link" href="#how">Tìm hiểu hành trình của bạn <span>↗</span></a></div>
+        <div className="intro-copy"><p>Mỗi ngày chúng ta đều mua thực phẩm, ăn uống và sử dụng dịch vụ quanh nơi mình sống. Xoài Go muốn làm cho những giao dịch quen thuộc ấy trở nên có lợi hơn — bằng cách kết nối đúng người mua với đúng cửa hàng.</p><a className="under-link" href="#community">Tìm hiểu hành trình của bạn <span>↗</span></a></div>
       </section>
       <section className="benefit-grid wrap" aria-label="Quyền lợi dành cho khách hàng">
         <article className="benefit-card benefit-feature">
@@ -133,7 +133,7 @@ export default function Home() {
 
       <section className="join-section" id="join"><div className="wrap join-inner"><div><span className="eyebrow light">XOÀI GO · ĐÀ NẴNG</span><h2>Cùng nhau mua tốt hơn.<br/><em>Bắt đầu từ những điều gần gũi.</em></h2><p>Xoài Go đang tập trung xây dựng mạng lưới cửa hàng đầu tiên tại Đà Nẵng. Khi có đối tác và chương trình đủ điều kiện, cộng đồng người dùng sẽ được mở rộng theo từng khu vực.</p></div><a className="btn btn-light" href="https://datmon-shop.vercel.app" target="_blank" rel="noreferrer">Dành cho quán <span>↗</span></a></div></section>
 
-      <footer><div className="wrap footer-main"><a className="brand footer-brand" href="#"><img className="brand-primary" src="/xoai-logo.svg" alt="Xoài Go — Cùng nhau mua tốt hơn." /></a><div className="footer-tagline">Cùng nhau mua tốt hơn.</div><nav><a href="#how">Cách hoạt động</a><a href="#merchant">Đối tác</a><a href="#faq">Hỏi đáp</a></nav></div><div className="wrap footer-bottom"><span>© 2026 Xoài Go. Đang trong giai đoạn hoàn thiện nền tảng.</span><span>Made for local communities <b>✳</b></span></div></footer>
+      <footer><div className="wrap footer-main"><a className="brand footer-brand" href="#"><img className="brand-primary" src="/xoai-logo.svg" alt="Xoài Go — Cùng nhau mua tốt hơn." /></a><div className="footer-tagline">Cùng nhau mua tốt hơn.</div><nav><a href="#community">Cách hoạt động</a><a href="#merchant">Đối tác</a><a href="#faq">Hỏi đáp</a></nav></div><div className="wrap footer-bottom"><span>© 2026 Xoài Go. Đang trong giai đoạn hoàn thiện nền tảng.</span><span>Made for local communities <b>✳</b></span></div></footer>
     </main>
   );
 }
