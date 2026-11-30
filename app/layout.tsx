@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   applicationName: "Xoài Go",
   metadataBase: new URL("https://xoaigo.vn"),
   openGraph: {
-    title: "Xoài Go — Cùng nhau mua tốt hơn",
+    title: "Xoài Go – Nền tảng kết nối tiêu dùng địa phương & ưu đãi tại Đà Nẵng",
     description: "Kết nối tiêu dùng địa phương và quyền lợi ưu đãi tại Đà Nẵng.",
     siteName: "Xoài Go",
     locale: "vi_VN",
