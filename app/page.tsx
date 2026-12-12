@@ -1,6 +1,7 @@
 import SiteHeader from "@/components/site/SiteHeader";
 import Hero from "@/components/site/Hero";
 import Benefits, { FeatureRibbon } from "@/components/site/Benefits";
+import SavingsCalculator from "@/components/site/SavingsCalculator";
 import Merchant from "@/components/site/Merchant";
 import HowItWorks from "@/components/site/HowItWorks";
 import Faq from "@/components/site/Faq";
@@ -17,6 +18,7 @@ export default function Home() {
       <Hero />
       <FeatureRibbon />
       <Benefits />
+      <SavingsCalculator />
       <Merchant />
       <HowItWorks />
       <Faq />

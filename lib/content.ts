@@ -67,3 +67,17 @@ export const faqs: [question: string, answer: string][] = [
   ["Ai chịu trách nhiệm về hàng hóa và dịch vụ?", "Cửa hàng trực tiếp cung cấp hàng hóa hoặc dịch vụ chịu trách nhiệm về chất lượng, giá bán, hóa đơn, giao nhận, đổi trả và bảo hành theo quy định áp dụng. Xoài Go tiếp nhận phản ánh liên quan đến nền tảng và phối hợp với cửa hàng xử lý theo quy định và thỏa thuận của các bên."],
   ["Cửa hàng được hỗ trợ khi tham gia ra sao?", "Đội ngũ Xoài Go hỗ trợ trực tiếp tại Đà Nẵng, đồng hành cùng cửa hàng thiết lập ưu đãi theo phần trăm hóa đơn, hướng dẫn ghi nhận quyền lợi và thống nhất quy trình theo dõi, đối soát trước khi triển khai."],
 ];
+
+/**
+ * Công cụ "Ước tính tiết kiệm". Đổi khoảng kéo hoặc tỷ lệ ở đây.
+ * Tỷ lệ 10% là mức ưu đãi mặc định để tham khảo — mỗi cửa hàng tự công bố mức thực tế.
+ */
+export const SAVINGS = {
+  rate: 0.1,
+  min: 2_000_000,
+  max: 50_000_000,
+  step: 500_000,
+  defaultSpend: 10_000_000,
+  note:
+    "Con số chỉ để tham khảo, tính theo mức ưu đãi 10% khi chi tiêu tại cửa hàng đối tác. Mức ưu đãi thực tế do từng cửa hàng công bố và được ghi nhận dưới dạng điểm thưởng/voucher theo Điều khoản sử dụng.",
+};
