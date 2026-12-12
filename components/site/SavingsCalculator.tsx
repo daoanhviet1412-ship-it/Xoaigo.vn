@@ -76,7 +76,7 @@ export default function SavingsCalculator() {
       const id = window.setTimeout(() => {
         // đợt đầu bắn cả 3 ô, các đợt sau bắn 2 ô ngẫu nhiên
         const picks = wave === 0 ? [0, 1, 2] : [0, 1, 2].sort(() => Math.random() - 0.5).slice(0, 2);
-        if (soundOn) sfx.whistle(0.45);
+        // bắn lệch nhau ~0,13s để nghe rõ "chíu chíu chíu … bùm bùm"
         picks.forEach((i, n) => {
           const b = boxes[i];
           if (!b) return;
@@ -84,7 +84,11 @@ export default function SavingsCalculator() {
             x: b.left + b.width / 2 - c.left + (Math.random() - 0.5) * b.width * 0.6,
             y: b.top - c.top - 10 - Math.random() * 45,
           };
-          fw.launch(from, to, n === 0 && soundOn ? sfx.boom : undefined);
+          const id2 = window.setTimeout(() => {
+            if (soundOn) sfx.chiu();
+            fw.launch(from, to, soundOn ? sfx.boom : undefined);
+          }, n * 130);
+          timers.current.push(id2);
         });
       }, wave * WAVE_GAP_MS);
       timers.current.push(id);

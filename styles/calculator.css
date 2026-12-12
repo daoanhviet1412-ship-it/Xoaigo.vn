@@ -1,7 +1,9 @@
 /* Công cụ ước tính tiết kiệm — thẻ gọn. Kết quả ở trên, thanh kéo ở dưới cùng. */
-.savings-section { padding: 72px 0 40px; }
+/* Khung Quyền lợi phía trên có margin-bottom 110px (64px trên điện thoại); kéo phần này lên sát hơn. */
+.savings-section { padding: 0 0 40px; margin-top: -80px; }
+@media (max-width: 650px) { .savings-section { margin-top: -40px; } }
 /* Tiêu đề cùng kiểu với các phần khác (eyebrow + h2 có chữ nghiêng xanh). */
-.savings-heading { margin-bottom: 24px; }
+.savings-heading { margin-bottom: 18px; }
 .savings-heading .eyebrow { color: #66836f; font-size: 10px; letter-spacing: 2px; }
 .savings-heading h2 {
   color: #26372d;
@@ -114,8 +116,8 @@
 }
 
 @media (max-width: 860px) {
-  .savings-section { padding: 44px 0 28px; }
-  .savings-heading { margin-bottom: 16px; }
+  .savings-section { padding-bottom: 28px; }
+  .savings-heading { margin-bottom: 12px; }
   .savings-heading h2 { font-size: 30px; letter-spacing: -1.2px; margin-top: 12px; }
   .savings-card {
     grid-template-columns: 1fr;

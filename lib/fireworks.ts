@@ -185,7 +185,7 @@ export function createFireworks(canvas: HTMLCanvasElement): Fireworks {
       spray(from.x, from.y, 26, 2.6, ["#ffd400", "#ff8a00", "#ffffff", RAINBOW[(Math.random() * RAINBOW.length) | 0]], true);
       rockets.push({
         sx: from.x, sy: from.y, x: from.x, y: from.y, px: from.x, py: from.y,
-        tx: to.x, ty: to.y, t: 0, dur: 24 + Math.random() * 5,
+        tx: to.x, ty: to.y, t: 0, dur: 15 + Math.random() * 3,
         palette: PALETTES[(Math.random() * PALETTES.length) | 0],
         onBurst,
       });
