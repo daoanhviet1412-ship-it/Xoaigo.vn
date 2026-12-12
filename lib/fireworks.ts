@@ -52,7 +52,7 @@ export function createFireworks(canvas: HTMLCanvasElement): Fireworks {
 
   const resize = () => {
     const r = canvas.getBoundingClientRect();
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     canvas.width = Math.round(r.width * dpr);
     canvas.height = Math.round(r.height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -185,7 +185,7 @@ export function createFireworks(canvas: HTMLCanvasElement): Fireworks {
       spray(from.x, from.y, 26, 2.6, ["#ffd400", "#ff8a00", "#ffffff", RAINBOW[(Math.random() * RAINBOW.length) | 0]], true);
       rockets.push({
         sx: from.x, sy: from.y, x: from.x, y: from.y, px: from.x, py: from.y,
-        tx: to.x, ty: to.y, t: 0, dur: 15 + Math.random() * 3,
+        tx: to.x, ty: to.y, t: 0, dur: 16,
         palette: PALETTES[(Math.random() * PALETTES.length) | 0],
         onBurst,
       });

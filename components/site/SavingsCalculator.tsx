@@ -72,26 +72,27 @@ export default function SavingsCalculator() {
     const from = { x: r.left + (r.width * fill) / 100 - c.left, y: r.top + r.height / 2 - c.top };
     const boxes = boxRefs.current.filter(Boolean).map((b) => b!.getBoundingClientRect());
 
+    // Âm thanh được hẹn giờ ngay trong bộ âm thanh (chính xác, không bị khựng khi máy bận vẽ pháo).
+    // Hình pháo dùng cùng lịch: đợt cách nhau 0,8s, các quả trong đợt lệch nhau 0,13s, nổ sau ~0,27s.
+    const ROCKET_S = 0.27;
     for (let wave = 0; wave < WAVES; wave++) {
-      const id = window.setTimeout(() => {
-        // đợt đầu bắn cả 3 ô, các đợt sau bắn 2 ô ngẫu nhiên
-        const picks = wave === 0 ? [0, 1, 2] : [0, 1, 2].sort(() => Math.random() - 0.5).slice(0, 2);
-        // bắn lệch nhau ~0,13s để nghe rõ "chíu chíu chíu … bùm bùm"
-        picks.forEach((i, n) => {
-          const b = boxes[i];
-          if (!b) return;
-          const to = {
-            x: b.left + b.width / 2 - c.left + (Math.random() - 0.5) * b.width * 0.6,
-            y: b.top - c.top - 10 - Math.random() * 45,
-          };
-          const id2 = window.setTimeout(() => {
-            if (soundOn) sfx.chiu();
-            fw.launch(from, to, soundOn ? sfx.boom : undefined);
-          }, n * 130);
-          timers.current.push(id2);
-        });
-      }, wave * WAVE_GAP_MS);
-      timers.current.push(id);
+      // đợt đầu bắn cả 3 ô, các đợt sau bắn 2 ô ngẫu nhiên
+      const picks = wave === 0 ? [0, 1, 2] : [0, 1, 2].sort(() => Math.random() - 0.5).slice(0, 2);
+      picks.forEach((i, n) => {
+        const b = boxes[i];
+        if (!b) return;
+        const delay = (wave * WAVE_GAP_MS + n * 130) / 1000;
+        if (soundOn) {
+          sfx.chiu(delay);
+          sfx.boom(delay + ROCKET_S);
+        }
+        const to = {
+          x: b.left + b.width / 2 - c.left + (Math.random() - 0.5) * b.width * 0.6,
+          y: b.top - c.top - 10 - Math.random() * 45,
+        };
+        const id = window.setTimeout(() => fw.launch(from, to), delay * 1000);
+        timers.current.push(id);
+      });
     }
   };
 
@@ -153,6 +154,7 @@ export default function SavingsCalculator() {
             step={SAVINGS.step}
             value={spend}
             onPointerDown={() => { if (soundOn) sfx.unlock(); }}
+            onTouchStart={() => { if (soundOn) sfx.unlock(); }}
             onKeyDown={() => { if (soundOn) sfx.unlock(); }}
             onChange={(event) => {
               setSpend(Number(event.target.value));

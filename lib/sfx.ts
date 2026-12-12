@@ -21,24 +21,40 @@ export function unlock() {
     if (!ctx) {
       const AC = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
       if (!AC) return;
-      ctx = new AC();
+      ctx = new AC({ latencyHint: "interactive" });
+      // Bộ nén chống vỡ/rè tiếng khi nhiều tiếng nổ chồng lên nhau
+      const comp = ctx.createDynamicsCompressor();
+      comp.threshold.value = -14; comp.knee.value = 10; comp.ratio.value = 6;
+      comp.attack.value = 0.003; comp.release.value = 0.2;
+      comp.connect(ctx.destination);
       master = ctx.createGain();
-      master.gain.value = 0.55;
-      master.connect(ctx.destination);
+      master.gain.value = 0.6;
+      master.connect(comp);
+      getNoise(ctx); // chuẩn bị sẵn, tránh khựng ở tiếng đầu tiên
     }
-    if (ctx.state === "suspended") void ctx.resume();
+    if (ctx.state !== "running") void ctx.resume();
+    // iOS: phát 1 mẫu im lặng trong lúc chạm để "mở khóa" loa
+    const silent = ctx.createBufferSource();
+    silent.buffer = ctx.createBuffer(1, 1, 22050);
+    silent.connect(ctx.destination);
+    silent.start(0);
   } catch {
     ctx = null;
   }
 }
 
-const ready = () => (ctx && master && ctx.state === "running" ? ctx : null);
+/** Trả về AudioContext để lên lịch phát; nếu máy đang "ngủ" bộ âm thanh thì đánh thức. */
+function ready() {
+  if (!ctx || !master || ctx.state === "closed") return null;
+  if (ctx.state !== "running") void ctx.resume();
+  return ctx;
+}
 
 /** Tiếng "tách" nhẹ khi kéo qua mỗi nấc. */
 export function tick() {
   const ac = ready(); if (!ac || !master) return;
   const now = ac.currentTime;
-  if (now - lastTick < 0.045) return;
+  if (now - lastTick < 0.03) return;
   lastTick = now;
   const o = ac.createOscillator();
   const g = ac.createGain();
@@ -53,9 +69,9 @@ export function tick() {
 }
 
 /** Tiếng "chíu" khi một quả pháo bay lên: âm cao vút lên nhanh rồi tắt. */
-export function chiu() {
+export function chiu(delay = 0) {
   const ac = ready(); if (!ac || !master) return;
-  const now = ac.currentTime;
+  const now = ac.currentTime + delay;
   const dur = 0.24 + Math.random() * 0.06;
   const base = 800 + Math.random() * 250;
 
@@ -86,9 +102,9 @@ export function chiu() {
 }
 
 /** Tiếng "bùm" êm, có độ vang, kèm lách tách nhẹ của tàn pháo. */
-export function boom() {
+export function boom(delay = 0) {
   const ac = ready(); if (!ac || !master) return;
-  const now = ac.currentTime;
+  const now = ac.currentTime + delay;
 
   // thân tiếng nổ: nhiễu lọc thấp, mở chậm hơn để không bị chát
   const n = ac.createBufferSource();
