@@ -52,22 +52,54 @@ export function tick() {
   o.start(now); o.stop(now + 0.05);
 }
 
-/** Tiếng rít pháo thăng bay lên (dài ~durSec). */
-export function whistle(durSec = 0.35) {
+/** Tiếng "phụt" khi phóng + tiếng rú của pháo thăng bay lên (dài ~durSec). */
+export function whistle(durSec = 0.45) {
   const ac = ready(); if (!ac || !master) return;
   const now = ac.currentTime;
+
+  // phụt lúc phóng
+  const p = ac.createBufferSource();
+  p.buffer = getNoise(ac);
+  const plp = ac.createBiquadFilter();
+  plp.type = "lowpass"; plp.frequency.value = 1400;
+  const pg = ac.createGain();
+  pg.gain.setValueAtTime(0.0001, now);
+  pg.gain.exponentialRampToValueAtTime(0.45, now + 0.01);
+  pg.gain.exponentialRampToValueAtTime(0.0001, now + 0.12);
+  p.connect(plp).connect(pg).connect(master);
+  p.start(now, Math.random()); p.stop(now + 0.15);
+
+  // tiếng rú: âm cao trượt lên, có rung
+  const o = ac.createOscillator();
+  o.type = "sine";
+  o.frequency.setValueAtTime(700, now);
+  o.frequency.exponentialRampToValueAtTime(2600, now + durSec);
+  const lfo = ac.createOscillator();
+  const lfoGain = ac.createGain();
+  lfo.frequency.value = 32; lfoGain.gain.value = 60;
+  lfo.connect(lfoGain).connect(o.frequency);
+  const og = ac.createGain();
+  og.gain.setValueAtTime(0.0001, now);
+  og.gain.exponentialRampToValueAtTime(0.12, now + 0.06);
+  og.gain.setValueAtTime(0.12, now + durSec * 0.8);
+  og.gain.exponentialRampToValueAtTime(0.0001, now + durSec);
+  o.connect(og).connect(master);
+  o.start(now); lfo.start(now);
+  o.stop(now + durSec + 0.05); lfo.stop(now + durSec + 0.05);
+
+  // tiếng xì của lửa đuôi
   const src = ac.createBufferSource();
   src.buffer = getNoise(ac);
   const bp = ac.createBiquadFilter();
-  bp.type = "bandpass"; bp.Q.value = 12;
-  bp.frequency.setValueAtTime(900, now);
-  bp.frequency.exponentialRampToValueAtTime(3200, now + durSec);
+  bp.type = "bandpass"; bp.Q.value = 6;
+  bp.frequency.setValueAtTime(1500, now);
+  bp.frequency.exponentialRampToValueAtTime(4000, now + durSec);
   const g = ac.createGain();
   g.gain.setValueAtTime(0.0001, now);
-  g.gain.exponentialRampToValueAtTime(0.35, now + 0.05);
+  g.gain.exponentialRampToValueAtTime(0.18, now + 0.05);
   g.gain.exponentialRampToValueAtTime(0.0001, now + durSec);
   src.connect(bp).connect(g).connect(master);
-  src.start(now); src.stop(now + durSec + 0.05);
+  src.start(now, Math.random() * 0.5); src.stop(now + durSec + 0.05);
 }
 
 /** Tiếng nổ "bụp" + lách tách tàn pháo. */
@@ -105,8 +137,8 @@ export function boom() {
   const hp = ac.createBiquadFilter();
   hp.type = "highpass"; hp.frequency.value = 3500;
   hp.connect(master);
-  for (let i = 0; i < 22; i++) {
-    const t = now + 0.25 + Math.random() * 0.9;
+  for (let i = 0; i < 40; i++) {
+    const t = now + 0.15 + Math.random() * 1.3;
     const c = ac.createBufferSource();
     c.buffer = getNoise(ac);
     const cg = ac.createGain();

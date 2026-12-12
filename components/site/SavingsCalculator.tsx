@@ -76,7 +76,7 @@ export default function SavingsCalculator() {
       const id = window.setTimeout(() => {
         // đợt đầu bắn cả 3 ô, các đợt sau bắn 2 ô ngẫu nhiên
         const picks = wave === 0 ? [0, 1, 2] : [0, 1, 2].sort(() => Math.random() - 0.5).slice(0, 2);
-        if (soundOn) sfx.whistle(0.38);
+        if (soundOn) sfx.whistle(0.45);
         picks.forEach((i, n) => {
           const b = boxes[i];
           if (!b) return;

@@ -9,6 +9,7 @@ type Particle = {
   life: number; maxLife: number;
   color: string; size: number;
   glitter: boolean;
+  split?: boolean; // nổ tiếp lần 2 giữa chừng (tung tóe)
 };
 type Rocket = {
   x: number; y: number; px: number; py: number;
@@ -18,11 +19,18 @@ type Rocket = {
   onBurst?: () => void;
 };
 
+/** Bảng màu pháo: đủ sắc cầu vồng; mỗi quả chọn 1 bảng, có quả trộn nhiều màu. */
+const RAINBOW = ["#ff3b3b", "#ff8a00", "#ffd400", "#3ddc84", "#00c2ff", "#3d7bff", "#a259ff", "#ff4fd8", "#ffffff"];
 const PALETTES = [
-  ["#ffd84d", "#ffc928", "#fff3b0"], // vàng xoài
-  ["#ff9a3c", "#f58220", "#ffd0a1"], // cam
-  ["#3ddc84", "#00b14f", "#c9f7dc"], // xanh Xoài Go
-  ["#ffc928", "#f58220", "#00b14f", "#ffffff"], // trộn
+  ["#ff3b3b", "#ff7a7a", "#ffd0d0"], // đỏ
+  ["#ff8a00", "#ffb347", "#ffe0b0"], // cam
+  ["#ffd400", "#fff06a", "#fffbe0"], // vàng
+  ["#3ddc84", "#00b14f", "#c9f7dc"], // xanh lá
+  ["#00c2ff", "#7fe3ff", "#e0f9ff"], // xanh ngọc
+  ["#3d7bff", "#8fb0ff", "#dfe8ff"], // xanh dương
+  ["#a259ff", "#c99bff", "#f0e4ff"], // tím
+  ["#ff4fd8", "#ff9be9", "#ffe0f7"], // hồng
+  RAINBOW, RAINBOW, RAINBOW, // trộn cầu vồng (xuất hiện nhiều hơn)
 ];
 
 const GRAVITY = 0.045;
@@ -54,7 +62,7 @@ export function createFireworks(canvas: HTMLCanvasElement): Fireworks {
 
   const burst = (x: number, y: number, palette: string[]) => {
     const scale = Math.min(1, canvas.width / dpr / 420) * 0.35 + 0.75; // nhỏ hơn chút trên điện thoại
-    const count = 70;
+    const count = 95;
     for (let i = 0; i < count; i++) {
       const angle = (Math.PI * 2 * i) / count + Math.random() * 0.15;
       const speed = (Math.random() * 2.4 + 1.2) * scale;
@@ -66,7 +74,8 @@ export function createFireworks(canvas: HTMLCanvasElement): Fireworks {
         life: maxLife, maxLife,
         color: palette[(Math.random() * palette.length) | 0],
         size: Math.random() * 1.2 + 1.1,
-        glitter: Math.random() < 0.35,
+        glitter: Math.random() < 0.4,
+        split: Math.random() < 0.14,
       });
     }
     // lõi sáng lúc nổ
@@ -74,6 +83,23 @@ export function createFireworks(canvas: HTMLCanvasElement): Fireworks {
       const a = Math.random() * Math.PI * 2;
       const s = Math.random() * 0.9;
       particles.push({ x, y, px: x, py: y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 18, maxLife: 18, color: "#ffffff", size: 2.2, glitter: false });
+    }
+  };
+
+  /** Chùm tia lửa nhỏ: dùng khi pháo vừa phóng (tóe ở gốc) và khi hạt nổ lần 2. */
+  const spray = (x: number, y: number, n: number, speed: number, colors: string[], up = false) => {
+    for (let i = 0; i < n; i++) {
+      const a = up ? -Math.PI / 2 + (Math.random() - 0.5) * 1.6 : Math.random() * Math.PI * 2;
+      const v = Math.random() * speed + speed * 0.4;
+      const life = 22 + Math.random() * 22;
+      particles.push({
+        x, y, px: x, py: y,
+        vx: Math.cos(a) * v, vy: Math.sin(a) * v,
+        life, maxLife: life,
+        color: colors[(Math.random() * colors.length) | 0],
+        size: Math.random() * 0.8 + 0.8,
+        glitter: true,
+      });
     }
   };
 
@@ -102,8 +128,14 @@ export function createFireworks(canvas: HTMLCanvasElement): Fireworks {
       ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(r.px, r.py); ctx.lineTo(r.x, r.y); ctx.stroke();
       // tàn lửa rơi theo đuôi pháo thăng
-      if (Math.random() < 0.6) {
-        particles.push({ x: r.x, y: r.y, px: r.x, py: r.y, vx: (Math.random() - 0.5) * 0.4, vy: Math.random() * 0.4, life: 16, maxLife: 16, color: "#ffcf7a", size: 1, glitter: false });
+      for (let k2 = 0; k2 < 3; k2++) {
+        particles.push({
+          x: r.x, y: r.y, px: r.x, py: r.y,
+          vx: (Math.random() - 0.5) * 1.4, vy: Math.random() * 1.2,
+          life: 18 + Math.random() * 10, maxLife: 28,
+          color: Math.random() < 0.5 ? "#ffcf7a" : r.palette[(Math.random() * r.palette.length) | 0],
+          size: 1, glitter: true,
+        });
       }
       if (k >= 1) {
         burst(r.x, r.y, r.palette);
@@ -121,6 +153,10 @@ export function createFireworks(canvas: HTMLCanvasElement): Fireworks {
       p.x += p.vx * dt;
       p.y += p.vy * dt;
       p.life -= dt;
+      if (p.split && p.life < p.maxLife * 0.5) {
+        p.split = false;
+        spray(p.x, p.y, 7, 1.3, [p.color, "#ffffff", RAINBOW[(Math.random() * RAINBOW.length) | 0]]);
+      }
       if (p.life <= 0) return false;
       const fade = p.life / p.maxLife;
       // lấp lánh: hạt "glitter" nhấp nháy ở cuối đời
@@ -146,9 +182,10 @@ export function createFireworks(canvas: HTMLCanvasElement): Fireworks {
   return {
     launch(from, to, onBurst) {
       resize();
+      spray(from.x, from.y, 26, 2.6, ["#ffd400", "#ff8a00", "#ffffff", RAINBOW[(Math.random() * RAINBOW.length) | 0]], true);
       rockets.push({
         sx: from.x, sy: from.y, x: from.x, y: from.y, px: from.x, py: from.y,
-        tx: to.x, ty: to.y, t: 0, dur: 20 + Math.random() * 6,
+        tx: to.x, ty: to.y, t: 0, dur: 24 + Math.random() * 5,
         palette: PALETTES[(Math.random() * PALETTES.length) | 0],
         onBurst,
       });

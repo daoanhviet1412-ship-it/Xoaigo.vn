@@ -21,8 +21,8 @@
 .savings-note { grid-area: note; }
 
 .savings-head label { display: block; color: #26372d; font-size: 15px; font-weight: 700; margin-bottom: 4px; }
-.savings-spend { color: #183d2b; font-size: 22px; font-weight: 800; letter-spacing: -.3px; white-space: nowrap; }
-.savings-spend small { color: #68766d; font-size: 12px; font-weight: 600; letter-spacing: 0; }
+.savings-spend { color: #183d2b; font-size: 18px; font-weight: 800; letter-spacing: -.3px; white-space: nowrap; }
+.savings-spend small { color: #68766d; font-size: 11px; font-weight: 600; letter-spacing: 0; }
 
 .savings-range {
   -webkit-appearance: none;
@@ -62,9 +62,9 @@
   text-align: center;
 }
 .savings-figures dt { color: #68766d; font-size: 11px; }
-.savings-figures dd { position: relative; z-index: 1; margin: 0; color: #183d2b; font-size: 14px; font-weight: 800; white-space: nowrap; }
+.savings-figures dd { position: relative; z-index: 1; margin: 0; color: #183d2b; font-size: 17px; letter-spacing: -.2px; font-weight: 800; white-space: nowrap; }
 .savings-figures .is-main { background: #eaf7ef; border-color: #bfe5cd; }
-.savings-figures .is-main dd { color: #087c3e; font-size: 16px; }
+.savings-figures .is-main dd { color: #087c3e; font-size: 19px; }
 
 .savings-note { margin: 0; color: #8a968d; font-size: 11px; line-height: 1.5; }
 .savings-note a { color: #087c3e; font-weight: 700; white-space: nowrap; }
@@ -111,9 +111,10 @@
     border-radius: 16px;
   }
   .savings-head label { font-size: 14px; padding-right: 36px; }
-  .savings-spend { font-size: 20px; }
+  .savings-spend { font-size: 16px; }
   .savings-lead { display: none; }
-  .savings-figures dd { font-size: 13px; }
-  .savings-figures .is-main dd { font-size: 14px; }
-  .savings-figures div { padding: 6px 4px; }
+  .savings-figures { gap: 6px; }
+  .savings-figures dd { font-size: clamp(13px, 4vw, 15.5px); letter-spacing: -.4px; }
+  .savings-figures .is-main dd { font-size: clamp(14px, 4.4vw, 17px); }
+  .savings-figures div { padding: 6px 2px; }
 }
