@@ -8,15 +8,32 @@ const vnd = new Intl.NumberFormat("vi-VN");
 const million = new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 1 });
 const short = (value: number) => `${million.format(value / 1_000_000)} triệu`;
 
-/** Số hạt pháo hoa mỗi ô; góc chia đều quanh vòng tròn. */
-const SPARKS = Array.from({ length: 12 }, (_, i) => i);
+/**
+ * Pháo hoa: 4 đợt nổ nối nhau (~3,5 giây), mỗi đợt ở một vị trí lệch quanh ô số.
+ * Chỉnh số đợt / số hạt ở đây; thời gian và độ xa chỉnh trong styles/calculator.css.
+ */
+const WAVES = [
+  { x: "0%", y: "0%" },
+  { x: "-38%", y: "-30%" },
+  { x: "36%", y: "-22%" },
+  { x: "0%", y: "-46%" },
+];
+const SPARKS = Array.from({ length: 16 }, (_, i) => i);
 
 function Burst({ id }: { id: number }) {
   if (!id) return null;
   return (
-    <span className="spark-burst" key={id} aria-hidden="true">
-      {SPARKS.map((i) => (
-        <i key={i} style={{ "--a": `${i * 30}deg`, "--d": `${i % 3}` } as React.CSSProperties} />
+    <span className="spark-layer" key={id} aria-hidden="true">
+      {WAVES.map((w, wave) => (
+        <span
+          key={wave}
+          className="spark-burst"
+          style={{ "--x": w.x, "--y": w.y, "--w": wave } as React.CSSProperties}
+        >
+          {SPARKS.map((i) => (
+            <i key={i} style={{ "--a": `${i * 22.5 + wave * 11}deg`, "--r": `${0.7 + (i % 4) * 0.15}` } as React.CSSProperties} />
+          ))}
+        </span>
       ))}
     </span>
   );
