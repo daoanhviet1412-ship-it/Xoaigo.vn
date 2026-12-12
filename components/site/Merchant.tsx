@@ -16,7 +16,7 @@ export default function Merchant() {
             sizes="(max-width: 860px) 100vw, 560px"
             loading="lazy"
             decoding="async"
-            alt="Nữ nhân viên Việt Nam đứng tại quầy cà phê, chào khách; phía sau là kệ cà phê và bảng menu" />
+            alt="Nhóm bạn trẻ dùng bữa tối vui vẻ tại một quán ăn ấm cúng" />
         </div>
         <div className="merchant-copy">
           <span className="eyebrow">DÀNH CHO CỬA HÀNG ĐỊA PHƯƠNG</span>
