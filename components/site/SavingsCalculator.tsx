@@ -1,43 +1,19 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { APPS, externalLinkProps } from "@/lib/site";
 import { SAVINGS } from "@/lib/content";
+import { createFireworks, type Fireworks } from "@/lib/fireworks";
+import * as sfx from "@/lib/sfx";
 
 const vnd = new Intl.NumberFormat("vi-VN");
 const million = new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 1 });
 const short = (value: number) => `${million.format(value / 1_000_000)} triệu`;
 
-/**
- * Pháo hoa: 4 đợt nổ nối nhau (~3,5 giây), mỗi đợt ở một vị trí lệch quanh ô số.
- * Chỉnh số đợt / số hạt ở đây; thời gian và độ xa chỉnh trong styles/calculator.css.
- */
-const WAVES = [
-  { x: "0%", y: "0%" },
-  { x: "-38%", y: "-30%" },
-  { x: "36%", y: "-22%" },
-  { x: "0%", y: "-46%" },
-];
-const SPARKS = Array.from({ length: 16 }, (_, i) => i);
-
-function Burst({ id }: { id: number }) {
-  if (!id) return null;
-  return (
-    <span className="spark-layer" key={id} aria-hidden="true">
-      {WAVES.map((w, wave) => (
-        <span
-          key={wave}
-          className="spark-burst"
-          style={{ "--x": w.x, "--y": w.y, "--w": wave } as React.CSSProperties}
-        >
-          {SPARKS.map((i) => (
-            <i key={i} style={{ "--a": `${i * 22.5 + wave * 11}deg`, "--r": `${0.7 + (i % 4) * 0.15}` } as React.CSSProperties} />
-          ))}
-        </span>
-      ))}
-    </span>
-  );
-}
+/** 4 đợt pháo hoa, mỗi đợt cách nhau 0,8 giây (tổng ~3,5–4 giây). */
+const WAVE_GAP_MS = 800;
+const WAVES = 4;
+const SOUND_KEY = "xoaigo-sound";
 
 /**
  * Thẻ ước tính tiết kiệm.
@@ -46,7 +22,25 @@ function Burst({ id }: { id: number }) {
  */
 export default function SavingsCalculator() {
   const [spend, setSpend] = useState(SAVINGS.defaultSpend);
-  const [burst, setBurst] = useState(0);
+  const [pop, setPop] = useState(0);
+  const [soundOn, setSoundOn] = useState(true);
+
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const rangeRef = useRef<HTMLInputElement>(null);
+  const boxRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const fwRef = useRef<Fireworks | null>(null);
+  const timers = useRef<number[]>([]);
+
+  useEffect(() => {
+    try {
+      if (localStorage.getItem(SOUND_KEY) === "off") setSoundOn(false);
+    } catch {}
+    if (canvasRef.current) fwRef.current = createFireworks(canvasRef.current);
+    return () => {
+      timers.current.forEach(clearTimeout);
+      fwRef.current?.destroy();
+    };
+  }, []);
 
   const monthly = Math.round(spend * SAVINGS.rate);
   // Làm tròn đến nghìn đồng cho dễ đọc (230.769 -> 231.000)
@@ -54,18 +48,61 @@ export default function SavingsCalculator() {
   const yearly = monthly * 12;
   const fill = ((spend - SAVINGS.min) / (SAVINGS.max - SAVINGS.min)) * 100;
 
-  // Bắn pháo hoa khi khách thả tay / chọn xong số
-  const celebrate = () => setBurst((n) => n + 1);
-
   const figures = [
     { label: "Mỗi tuần", value: weekly },
     { label: "Mỗi tháng", value: monthly, main: true },
     { label: "Mỗi năm", value: yearly },
   ];
 
+  /** Bắn pháo hoa từ nút kéo lên các ô tiết kiệm, kèm âm thanh. */
+  const celebrate = () => {
+    setPop((n) => n + 1);
+    const fw = fwRef.current;
+    const canvas = canvasRef.current;
+    const range = rangeRef.current;
+    if (!fw || !canvas || !range) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    timers.current.forEach(clearTimeout);
+    timers.current = [];
+    fw.clear();
+
+    const c = canvas.getBoundingClientRect();
+    const r = range.getBoundingClientRect();
+    const from = { x: r.left + (r.width * fill) / 100 - c.left, y: r.top + r.height / 2 - c.top };
+    const boxes = boxRefs.current.filter(Boolean).map((b) => b!.getBoundingClientRect());
+
+    for (let wave = 0; wave < WAVES; wave++) {
+      const id = window.setTimeout(() => {
+        // đợt đầu bắn cả 3 ô, các đợt sau bắn 2 ô ngẫu nhiên
+        const picks = wave === 0 ? [0, 1, 2] : [0, 1, 2].sort(() => Math.random() - 0.5).slice(0, 2);
+        if (soundOn) sfx.whistle(0.38);
+        picks.forEach((i, n) => {
+          const b = boxes[i];
+          if (!b) return;
+          const to = {
+            x: b.left + b.width / 2 - c.left + (Math.random() - 0.5) * b.width * 0.6,
+            y: b.top - c.top - 10 - Math.random() * 45,
+          };
+          fw.launch(from, to, n === 0 && soundOn ? sfx.boom : undefined);
+        });
+      }, wave * WAVE_GAP_MS);
+      timers.current.push(id);
+    }
+  };
+
+  const toggleSound = () => {
+    const next = !soundOn;
+    setSoundOn(next);
+    try { localStorage.setItem(SOUND_KEY, next ? "on" : "off"); } catch {}
+    if (next) { sfx.unlock(); sfx.tick(); }
+  };
+
   return (
     <section className="savings-section wrap" id="tiet-kiem" aria-label="Ước tính tiết kiệm">
       <div className="savings-card">
+        <canvas className="savings-fireworks" ref={canvasRef} aria-hidden="true" />
+
         <div className="savings-head">
           <label htmlFor="savings-range">Một tháng gia đình bạn chi tiêu bao nhiêu?</label>
           <output htmlFor="savings-range" className="savings-spend">
@@ -73,14 +110,24 @@ export default function SavingsCalculator() {
           </output>
         </div>
 
+        <button
+          type="button"
+          className="savings-sound"
+          onClick={toggleSound}
+          aria-pressed={soundOn}
+          aria-label={soundOn ? "Tắt âm thanh" : "Bật âm thanh"}
+          title={soundOn ? "Tắt âm thanh" : "Bật âm thanh"}
+        >
+          {soundOn ? "🔊" : "🔇"}
+        </button>
+
         <div className="savings-result" aria-live="polite">
           <span className="savings-lead">Tiết kiệm {Math.round(SAVINGS.rate * 100)}%</span>
           <dl className="savings-figures">
-            {figures.map((f) => (
-              <div key={f.label} className={f.main ? "is-main" : undefined}>
+            {figures.map((f, i) => (
+              <div key={f.label} className={f.main ? "is-main" : undefined} ref={(el) => { boxRefs.current[i] = el; }}>
                 <dt>{f.label}</dt>
-                <dd key={burst} className={burst ? "pop" : undefined}>{vnd.format(f.value)}đ</dd>
-                <Burst id={burst} />
+                <dd key={pop} className={pop ? "pop" : undefined}>{vnd.format(f.value)}đ</dd>
               </div>
             ))}
           </dl>
@@ -89,6 +136,7 @@ export default function SavingsCalculator() {
         <div className="savings-slider">
           <span aria-hidden="true">{short(SAVINGS.min)}</span>
           <input
+            ref={rangeRef}
             id="savings-range"
             className="savings-range"
             type="range"
@@ -96,7 +144,12 @@ export default function SavingsCalculator() {
             max={SAVINGS.max}
             step={SAVINGS.step}
             value={spend}
-            onChange={(event) => setSpend(Number(event.target.value))}
+            onPointerDown={() => { if (soundOn) sfx.unlock(); }}
+            onKeyDown={() => { if (soundOn) sfx.unlock(); }}
+            onChange={(event) => {
+              setSpend(Number(event.target.value));
+              if (soundOn) sfx.tick();
+            }}
             onPointerUp={celebrate}
             onKeyUp={(event) => {
               if (event.key.startsWith("Arrow") || event.key === "Home" || event.key === "End" || event.key.startsWith("Page")) celebrate();

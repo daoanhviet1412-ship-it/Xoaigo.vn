@@ -1,6 +1,7 @@
 /* Công cụ ước tính tiết kiệm — thẻ gọn. Kết quả ở trên, thanh kéo ở dưới cùng. */
 .savings-section { padding: 8px 0 40px; }
 .savings-card {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
   grid-template-areas:
@@ -69,6 +70,25 @@
 .savings-note a { color: #087c3e; font-weight: 700; white-space: nowrap; }
 
 /* ---------- Hiệu ứng khi chọn xong số ---------- */
+/* Lớp canvas pháo hoa phủ lên thẻ, chừa khoảng trống phía trên để pháo bung ra ngoài thẻ. */
+.savings-fireworks {
+  position: absolute;
+  left: -16px; right: -16px; top: -140px; bottom: 0;
+  width: calc(100% + 32px); height: calc(100% + 140px);
+  pointer-events: none;
+  z-index: 3;
+}
+.savings-sound {
+  position: absolute;
+  top: 10px; right: 12px;
+  width: 30px; height: 30px;
+  border: 1px solid #e3ece5; border-radius: 50%;
+  background: #fff;
+  font-size: 14px; line-height: 1;
+  cursor: pointer;
+  z-index: 4;
+}
+.savings-sound:hover { border-color: #00b14f; }
 .savings-figures dd.pop { animation: savings-pop 2.4s ease-out; }
 @keyframes savings-pop {
   0% { transform: scale(1); }
@@ -77,38 +97,8 @@
   45% { transform: scale(1.08); }
   100% { transform: scale(1); }
 }
-.spark-layer { position: absolute; inset: 0; pointer-events: none; }
-.spark-burst {
-  position: absolute;
-  left: calc(50% + var(--x)); top: calc(55% + var(--y));
-  width: 0; height: 0;
-}
-.spark-burst i {
-  position: absolute;
-  left: -3px; top: -3px;
-  width: 6px; height: 6px;
-  border-radius: 50%;
-  background: #ffc928;
-  box-shadow: 0 0 6px currentColor;
-  color: #ffc928;
-  opacity: 0;
-  /* mỗi đợt cách nhau 0,8s; 4 đợt ≈ 3,5 giây */
-  animation: savings-spark 1.2s cubic-bezier(.15, .7, .3, 1) forwards;
-  animation-delay: calc(var(--w) * 0.8s);
-}
-.spark-burst i:nth-child(3n + 1) { background: #f58220; color: #f58220; }
-.spark-burst i:nth-child(3n + 2) { background: #00b14f; color: #00b14f; width: 5px; height: 5px; }
-.spark-burst i:nth-child(4n) { width: 4px; height: 4px; background: #fff3b0; color: #ffd84d; }
-@keyframes savings-spark {
-  0%   { opacity: 1; transform: rotate(var(--a)) translateX(0) scale(1.2); }
-  55%  { opacity: 1; transform: rotate(var(--a)) translateX(calc(var(--r) * 50px)) scale(1); }
-  70%  { opacity: .35; }
-  80%  { opacity: 1; }
-  90%  { opacity: .3; }
-  100% { opacity: 0; transform: rotate(var(--a)) translateX(calc(var(--r) * 62px)) translateY(10px) scale(.3); }
-}
 @media (prefers-reduced-motion: reduce) {
-  .savings-figures dd.pop, .spark-burst i { animation: none; }
+  .savings-figures dd.pop { animation: none; }
 }
 
 @media (max-width: 860px) {
@@ -120,19 +110,10 @@
     padding: 14px 16px 12px;
     border-radius: 16px;
   }
-  .savings-head label { font-size: 14px; }
+  .savings-head label { font-size: 14px; padding-right: 36px; }
   .savings-spend { font-size: 20px; }
   .savings-lead { display: none; }
   .savings-figures dd { font-size: 13px; }
   .savings-figures .is-main dd { font-size: 14px; }
   .savings-figures div { padding: 6px 4px; }
-  .spark-burst i { animation-name: savings-spark-sm; }
-  @keyframes savings-spark-sm {
-    0%   { opacity: 1; transform: rotate(var(--a)) translateX(0) scale(1.2); }
-    55%  { opacity: 1; transform: rotate(var(--a)) translateX(calc(var(--r) * 36px)) scale(1); }
-    70%  { opacity: .35; }
-    80%  { opacity: 1; }
-    90%  { opacity: .3; }
-    100% { opacity: 0; transform: rotate(var(--a)) translateX(calc(var(--r) * 44px)) translateY(8px) scale(.3); }
-  }
 }
