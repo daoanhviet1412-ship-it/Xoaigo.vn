@@ -1,0 +1,52 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
+
+/**
+ * Danh mục văn bản pháp lý công khai trên website.
+ * Nội dung nằm ở content/legal/<slug>.html (chuyển từ bản Word đã duyệt).
+ * Khi có phiên bản mới: thay file HTML + cập nhật version/effectiveDate ở đây.
+ */
+export type LegalDoc = {
+  slug: string;
+  code: string;
+  title: string;
+  summary: string;
+  version: string;
+  effectiveDate: string;
+};
+
+export const LEGAL_DOCS: LegalDoc[] = [
+  {
+    slug: "dieu-khoan-su-dung",
+    code: "XG-CUS-001",
+    title: "Điều khoản sử dụng & Chính sách Voucher, Điểm thưởng",
+    summary: "Quyền, nghĩa vụ của người dùng; cách tích lũy, sử dụng điểm thưởng và voucher.",
+    version: "1.8",
+    effectiveDate: "15/12/2026",
+  },
+  {
+    slug: "bao-ve-thong-tin-ca-nhan",
+    code: "XG-PRI-001",
+    title: "Chính sách bảo vệ thông tin cá nhân",
+    summary: "Dữ liệu được thu thập, mục đích xử lý, chia sẻ, lưu trữ và quyền của chủ thể dữ liệu.",
+    version: "1.8",
+    effectiveDate: "15/12/2026",
+  },
+  {
+    slug: "hop-dong-hop-tac-cua-hang",
+    code: "XG-MER-001",
+    title: "Hợp đồng hợp tác cửa hàng (mẫu)",
+    summary: "Phạm vi hợp tác, phí dịch vụ, xác nhận giao dịch, đối soát và công nợ với cửa hàng đối tác.",
+    version: "1.9",
+    effectiveDate: "15/12/2026",
+  },
+];
+
+export function getLegalDoc(slug: string) {
+  return LEGAL_DOCS.find((doc) => doc.slug === slug);
+}
+
+/** Đọc lúc build (trang được tạo tĩnh), không chạy ở trình duyệt. */
+export function getLegalHtml(slug: string) {
+  return readFileSync(path.join(process.cwd(), "content", "legal", `${slug}.html`), "utf8");
+}
