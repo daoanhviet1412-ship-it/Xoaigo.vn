@@ -1,9 +1,10 @@
-import { APPS, externalLinkProps } from "@/lib/site";
+import { consultLink, externalLinkProps } from "@/lib/site";
 import { merchantPoints } from "@/lib/content";
 
 const MERCHANT_IMAGE = "https://i.ibb.co/pvKYRDNQ/Bu-a-to-i-a-m-cu-ng-du-o-i-e-n-ma-y.png";
 
 export default function Merchant() {
+  const consult = consultLink();
   return (
     <section className="merchant-section" id="merchant">
       <div className="wrap merchant-layout">
@@ -19,7 +20,7 @@ export default function Merchant() {
               <div key={point}><b>{String(i + 1).padStart(2, "0")}</b><span>{point}</span></div>
             ))}
           </div>
-          <a className="btn btn-primary" href={APPS.shop} {...externalLinkProps}>Nhận tư vấn triển khai cho quán <span>↗</span></a>
+          <a className="btn btn-primary" href={consult.href} {...(consult.external ? externalLinkProps : {})}>{consult.label} <span>↗</span></a>
         </div>
       </div>
     </section>
