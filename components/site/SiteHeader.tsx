@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CITY, MAIN_NAV, externalLinkProps } from "@/lib/site";
+import { APPS, CITY, MAIN_NAV, externalLinkProps } from "@/lib/site";
 
 export default function SiteHeader({ active }: { active?: string }) {
   const [city, setCity] = useState(CITY);
@@ -31,7 +31,7 @@ export default function SiteHeader({ active }: { active?: string }) {
           </select>
           <b>⌄</b>
         </label>
-        <a className="nav-cta" href="/#system">Đăng ký đối tác cửa hàng</a>
+        <a className="nav-cta" href={APPS.shop} {...externalLinkProps}>Đăng ký đối tác cửa hàng</a>
       </div>
     </header>
   );
