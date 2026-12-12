@@ -6,13 +6,30 @@ import { SAVINGS } from "@/lib/content";
 
 const vnd = new Intl.NumberFormat("vi-VN");
 const million = new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 1 });
+const short = (value: number) => `${million.format(value / 1_000_000)} triệu`;
 
-/** 10.000.000 -> "10tr", 12.500.000 -> "12,5tr" */
-const short = (value: number) => `${million.format(value / 1_000_000)}tr`;
+/** Số hạt pháo hoa mỗi ô; góc chia đều quanh vòng tròn. */
+const SPARKS = Array.from({ length: 12 }, (_, i) => i);
 
-/** Thẻ gọn: câu hỏi + thanh kéo + tiết kiệm tuần/tháng/năm trên một hàng. */
+function Burst({ id }: { id: number }) {
+  if (!id) return null;
+  return (
+    <span className="spark-burst" key={id} aria-hidden="true">
+      {SPARKS.map((i) => (
+        <i key={i} style={{ "--a": `${i * 30}deg`, "--d": `${i % 3}` } as React.CSSProperties} />
+      ))}
+    </span>
+  );
+}
+
+/**
+ * Thẻ ước tính tiết kiệm.
+ * Bố cục từ trên xuống: câu hỏi + số tiền chi tiêu → 3 ô tiết kiệm → thanh kéo ở dưới cùng,
+ * để khi khách kéo, ngón tay không che các con số.
+ */
 export default function SavingsCalculator() {
   const [spend, setSpend] = useState(SAVINGS.defaultSpend);
+  const [burst, setBurst] = useState(0);
 
   const monthly = Math.round(spend * SAVINGS.rate);
   // Làm tròn đến nghìn đồng cho dễ đọc (230.769 -> 231.000)
@@ -20,35 +37,57 @@ export default function SavingsCalculator() {
   const yearly = monthly * 12;
   const fill = ((spend - SAVINGS.min) / (SAVINGS.max - SAVINGS.min)) * 100;
 
+  // Bắn pháo hoa khi khách thả tay / chọn xong số
+  const celebrate = () => setBurst((n) => n + 1);
+
+  const figures = [
+    { label: "Mỗi tuần", value: weekly },
+    { label: "Mỗi tháng", value: monthly, main: true },
+    { label: "Mỗi năm", value: yearly },
+  ];
+
   return (
     <section className="savings-section wrap" id="tiet-kiem" aria-label="Ước tính tiết kiệm">
       <div className="savings-card">
-        <div className="savings-ask">
+        <div className="savings-head">
           <label htmlFor="savings-range">Một tháng gia đình bạn chi tiêu bao nhiêu?</label>
-          <div className="savings-slider">
-            <input
-              id="savings-range"
-              className="savings-range"
-              type="range"
-              min={SAVINGS.min}
-              max={SAVINGS.max}
-              step={SAVINGS.step}
-              value={spend}
-              onChange={(event) => setSpend(Number(event.target.value))}
-              style={{ "--fill": `${fill}%` } as React.CSSProperties}
-              aria-valuetext={`${short(spend)} đồng mỗi tháng`}
-            />
-            <output htmlFor="savings-range" className="savings-spend">{short(spend)}</output>
-          </div>
+          <output htmlFor="savings-range" className="savings-spend">
+            {vnd.format(spend)}đ<small> / tháng</small>
+          </output>
         </div>
 
         <div className="savings-result" aria-live="polite">
           <span className="savings-lead">Tiết kiệm {Math.round(SAVINGS.rate * 100)}%</span>
           <dl className="savings-figures">
-            <div><dt>Tuần</dt><dd>{vnd.format(weekly)}đ</dd></div>
-            <div className="is-main"><dt>Tháng</dt><dd>{vnd.format(monthly)}đ</dd></div>
-            <div><dt>Năm</dt><dd>{vnd.format(yearly)}đ</dd></div>
+            {figures.map((f) => (
+              <div key={f.label} className={f.main ? "is-main" : undefined}>
+                <dt>{f.label}</dt>
+                <dd key={burst} className={burst ? "pop" : undefined}>{vnd.format(f.value)}đ</dd>
+                <Burst id={burst} />
+              </div>
+            ))}
           </dl>
+        </div>
+
+        <div className="savings-slider">
+          <span aria-hidden="true">{short(SAVINGS.min)}</span>
+          <input
+            id="savings-range"
+            className="savings-range"
+            type="range"
+            min={SAVINGS.min}
+            max={SAVINGS.max}
+            step={SAVINGS.step}
+            value={spend}
+            onChange={(event) => setSpend(Number(event.target.value))}
+            onPointerUp={celebrate}
+            onKeyUp={(event) => {
+              if (event.key.startsWith("Arrow") || event.key === "Home" || event.key === "End" || event.key.startsWith("Page")) celebrate();
+            }}
+            style={{ "--fill": `${fill}%` } as React.CSSProperties}
+            aria-valuetext={`${short(spend)} đồng mỗi tháng`}
+          />
+          <span aria-hidden="true">{short(SAVINGS.max)}</span>
         </div>
 
         <p className="savings-note">
