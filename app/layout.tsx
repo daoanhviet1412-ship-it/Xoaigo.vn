@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
-import "./globals.css";
-import "./register.css";
-import "./premium-sections.css";
+import { SITE_URL } from "@/lib/site";
+import "@/styles/globals.css";
+import "@/styles/premium-sections.css";
+import "@/styles/legal.css";
 
 export const metadata: Metadata = {
   title: "Xoài Go – Nền tảng kết nối tiêu dùng địa phương & ưu đãi tại Đà Nẵng",
   description: "Một nền tảng kết nối người tiêu dùng với cửa hàng, quán ăn và dịch vụ địa phương. Tích lũy và sử dụng quyền lợi trong mạng lưới đối tác tại Đà Nẵng.",
   applicationName: "Xoài Go",
-  metadataBase: new URL("https://xoaigo.vercel.app"),
+  metadataBase: new URL(SITE_URL),
   openGraph: {
     title: "Xoài Go – Nền tảng kết nối tiêu dùng địa phương & ưu đãi tại Đà Nẵng",
     description: "Kết nối tiêu dùng địa phương với quyền lợi thiết thực tại mạng lưới cửa hàng đối tác.",
