@@ -7,6 +7,50 @@ let ctx: AudioContext | null = null;
 let noise: AudioBuffer | null = null;
 let master: GainNode | null = null;
 let lastTick = 0;
+let keepAlive: HTMLAudioElement | null = null;
+let keepAliveTimer = 0;
+
+/** File WAV im lặng rất nhỏ (tạo trong code) để giữ iPhone ở chế độ "đang phát". */
+function silentWavUrl() {
+  const rate = 8000, samples = 800; // 0,1 giây
+  const buf = new ArrayBuffer(44 + samples);
+  const v = new DataView(buf);
+  const w = (o: number, str: string) => { for (let i = 0; i < str.length; i++) v.setUint8(o + i, str.charCodeAt(i)); };
+  w(0, "RIFF"); v.setUint32(4, 36 + samples, true); w(8, "WAVE");
+  w(12, "fmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, rate, true); v.setUint32(28, rate, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true);
+  w(36, "data"); v.setUint32(40, samples, true);
+  for (let i = 0; i < samples; i++) v.setUint8(44 + i, 128);
+  return URL.createObjectURL(new Blob([buf], { type: "audio/wav" }));
+}
+
+/**
+ * Cho phép phát tiếng kể cả khi iPhone gạt im lặng (khách đã tự kéo thanh trượt).
+ * - iOS 17+: navigator.audioSession.type = "playback".
+ * - iOS cũ: phát lặp 1 đoạn im lặng bằng <audio> trong lúc có hiệu ứng, tự dừng sau `ms`.
+ */
+export function keepAwake(ms = 6000) {
+  try {
+    const session = (navigator as unknown as { audioSession?: { type: string } }).audioSession;
+    if (session) session.type = "playback";
+  } catch {}
+  try {
+    if (!keepAlive) {
+      keepAlive = new Audio(silentWavUrl());
+      keepAlive.loop = true;
+      keepAlive.setAttribute("playsinline", "");
+      keepAlive.volume = 0.01;
+    }
+    void keepAlive.play().catch(() => {});
+    window.clearTimeout(keepAliveTimer);
+    keepAliveTimer = window.setTimeout(() => keepAlive?.pause(), ms);
+  } catch {}
+}
+
+export function sleep() {
+  window.clearTimeout(keepAliveTimer);
+  keepAlive?.pause();
+}
 
 function getNoise(ac: AudioContext) {
   if (noise) return noise;
@@ -17,6 +61,7 @@ function getNoise(ac: AudioContext) {
 }
 
 export function unlock() {
+  keepAwake();
   try {
     if (!ctx) {
       const AC = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;

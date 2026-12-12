@@ -75,6 +75,7 @@ export default function SavingsCalculator() {
     // Âm thanh được hẹn giờ ngay trong bộ âm thanh (chính xác, không bị khựng khi máy bận vẽ pháo).
     // Hình pháo dùng cùng lịch: đợt cách nhau 0,8s, các quả trong đợt lệch nhau 0,13s, nổ sau ~0,27s.
     const ROCKET_S = 0.27;
+    if (soundOn) { sfx.unlock(); sfx.keepAwake(WAVES * WAVE_GAP_MS + 2500); }
     for (let wave = 0; wave < WAVES; wave++) {
       // đợt đầu bắn cả 3 ô, các đợt sau bắn 2 ô ngẫu nhiên
       const picks = wave === 0 ? [0, 1, 2] : [0, 1, 2].sort(() => Math.random() - 0.5).slice(0, 2);
@@ -100,7 +101,7 @@ export default function SavingsCalculator() {
     const next = !soundOn;
     setSoundOn(next);
     try { localStorage.setItem(SOUND_KEY, next ? "on" : "off"); } catch {}
-    if (next) { sfx.unlock(); sfx.tick(); }
+    if (next) { sfx.unlock(); sfx.tick(); } else { sfx.sleep(); }
   };
 
   return (
