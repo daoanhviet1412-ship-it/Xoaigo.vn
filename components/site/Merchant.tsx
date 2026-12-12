@@ -1,5 +1,6 @@
 import { consultLink, externalLinkProps } from "@/lib/site";
 import { merchantPoints } from "@/lib/content";
+import { optimized, optimizedSrcSet } from "@/lib/image";
 
 const MERCHANT_IMAGE = "https://i.ibb.co/pvKYRDNQ/Bu-a-to-i-a-m-cu-ng-du-o-i-e-n-ma-y.png";
 
@@ -9,7 +10,13 @@ export default function Merchant() {
     <section className="merchant-section" id="merchant">
       <div className="wrap merchant-layout">
         <div className="merchant-photo">
-          <img src={MERCHANT_IMAGE} alt="Nữ nhân viên Việt Nam đứng tại quầy cà phê, chào khách; phía sau là kệ cà phê và bảng menu" />
+          <img
+            src={optimized(MERCHANT_IMAGE, 828)}
+            srcSet={optimizedSrcSet(MERCHANT_IMAGE)}
+            sizes="(max-width: 860px) 100vw, 560px"
+            loading="lazy"
+            decoding="async"
+            alt="Nữ nhân viên Việt Nam đứng tại quầy cà phê, chào khách; phía sau là kệ cà phê và bảng menu" />
         </div>
         <div className="merchant-copy">
           <span className="eyebrow">DÀNH CHO CỬA HÀNG ĐỊA PHƯƠNG</span>

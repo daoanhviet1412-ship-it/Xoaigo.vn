@@ -1,5 +1,6 @@
 import { APPS, CITY, CTA, externalLinkProps } from "@/lib/site";
 import { heroStats } from "@/lib/content";
+import { optimized, optimizedSrcSet } from "@/lib/image";
 
 const HERO_IMAGE = "https://i.ibb.co/JW6qRQSr/5c20bff2-6a73-41ab-a43f-f21bd99693e3.png";
 
@@ -24,7 +25,14 @@ export default function Hero() {
       </section>
 
       <div className="mobile-hero-art" aria-label="Hình ảnh giới thiệu Xoài Go">
-        <img src={HERO_IMAGE} alt="Hình ảnh giới thiệu cộng đồng Xoài Go" />
+        <img
+          src={optimized(HERO_IMAGE, 828)}
+          srcSet={optimizedSrcSet(HERO_IMAGE)}
+          sizes="100vw"
+          alt="Hình ảnh giới thiệu cộng đồng Xoài Go"
+          fetchPriority="high"
+          decoding="async"
+        />
         <div className="mobile-hero-overlay-actions">
           <a className="mobile-hero-cta mobile-hero-cta-primary" href={APPS.shop} {...externalLinkProps}>{CTA.shop} <span>→</span></a>
           <a className="mobile-hero-cta mobile-hero-cta-secondary" href={APPS.user} {...externalLinkProps}>{CTA.user}</a>
