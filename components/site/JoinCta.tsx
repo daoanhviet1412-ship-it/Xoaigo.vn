@@ -6,8 +6,8 @@ export default function JoinCta() {
       <div className="wrap join-inner">
         <div>
           <span className="eyebrow light">XOÀI GO · ĐÀ NẴNG</span>
-          <h2>Trao đổi trực tiếp cùng đội ngũ Xoài Go tại Đà Nẵng.<br /><em>Đưa điểm bán lên hệ thống.</em></h2>
-          <p>Cùng thiết lập mức ưu đãi phù hợp, thống nhất quy trình vận hành và đưa điểm bán tiếp cận người tiêu dùng trong mạng lưới đối tác.</p>
+          <h2>Đưa quán của bạn<br /><em>lên Xoài Go.</em></h2>
+          <p>Đội ngũ Xoài Go tại Đà Nẵng hỗ trợ trực tiếp từ thiết lập ưu đãi đến đối soát.</p>
         </div>
         <a className="btn btn-light" href={APPS.shop} {...externalLinkProps}>{CTA.shop} <span>↗</span></a>
       </div>
