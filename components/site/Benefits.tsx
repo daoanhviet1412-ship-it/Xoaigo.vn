@@ -29,7 +29,7 @@ export default function Benefits() {
       <section className="benefit-grid wrap" aria-label="Quyền lợi dành cho khách hàng">
         {benefits.map((b) => (
           <article key={b.index} className={`benefit-card ${b.variant}`}>
-            <div className="benefit-image"><img src={b.image} alt={b.alt} /></div>
+            <div className="benefit-image"><img src={b.image} alt={b.alt} width={900} height={1125} loading="lazy" decoding="async" /></div>
             <div className="benefit-content">
               <span className="card-index">{b.index}</span>
               <h3>{b.title[0]}<br /><em>{b.title[1]}</em></h3>

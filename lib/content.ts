@@ -19,7 +19,7 @@ export const features = [
 export const benefits = [
   {
     variant: "benefit-feature",
-    image: "/images/uu-dai-thanh-vien.png",
+    image: "/images/uu-dai-thanh-vien.webp",
     alt: "Món ăn tại cửa hàng địa phương dành cho thành viên Xoài Go",
     index: "01 / MEMBER PERKS",
     title: ["Ưu đãi", "thành viên."],
@@ -27,7 +27,7 @@ export const benefits = [
   },
   {
     variant: "benefit-warm",
-    image: "/images/kham-pha-diem-ban.png",
+    image: "/images/kham-pha-diem-ban.webp",
     alt: "Người tiêu dùng cùng tham gia mua sắm",
     index: "02 / LOCAL DISCOVERY",
     title: ["Khám phá", "điểm bán."],
@@ -35,7 +35,7 @@ export const benefits = [
   },
   {
     variant: "benefit-green",
-    image: "/images/ro-gia-ro-dieu-kien.png",
+    image: "/images/ro-gia-ro-dieu-kien.webp",
     alt: "Thực phẩm tươi tại cửa hàng",
     index: "03 / CONSUMER RIGHTS",
     title: ["Rõ giá,", "rõ điều kiện."],
