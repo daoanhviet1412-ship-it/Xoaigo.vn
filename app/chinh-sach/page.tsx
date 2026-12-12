@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function PolicyIndex() {
   return (
     <main>
-      <SiteHeader />
+      <SiteHeader active="/chinh-sach" />
       <section className="legal-page wrap">
         <span className="eyebrow">CHÍNH SÁCH & ĐIỀU KHOẢN</span>
         <h1>Văn bản pháp lý của Xoài Go</h1>

@@ -23,7 +23,7 @@ export default function Benefits() {
         </div>
         <div className="intro-copy">
           <p>Xoài Go kết nối người tiêu dùng với các cửa hàng, quán ăn và dịch vụ thiết yếu tại Đà Nẵng. Một mạng lưới đối tác giúp người dùng dễ khám phá điểm bán, tích lũy quyền lợi khi chi tiêu và sử dụng linh hoạt theo chương trình.</p>
-          <a className="under-link" href="#community">Tìm hiểu hành trình của bạn <span>↗</span></a>
+          <a className="under-link" href="#system">Xem cách Xoài Go hoạt động <span>↓</span></a>
         </div>
       </section>
       <section className="benefit-grid wrap" aria-label="Quyền lợi dành cho khách hàng">

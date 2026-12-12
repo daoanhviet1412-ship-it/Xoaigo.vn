@@ -1,4 +1,4 @@
-import { APPS, externalLinkProps } from "@/lib/site";
+import { APPS, CTA, externalLinkProps } from "@/lib/site";
 import { howSteps } from "@/lib/content";
 
 export default function HowItWorks() {
@@ -11,8 +11,8 @@ export default function HowItWorks() {
           <p>Xoài Go vận hành trên nền tảng ứng dụng giúp kết nối trực tiếp cửa hàng và khách hàng, ghi nhận ưu đãi minh bạch và hỗ trợ theo dõi – đối soát tập trung. Thao tác được tối ưu gọn nhẹ để cửa hàng dễ áp dụng vào vận hành hằng ngày mà không làm gián đoạn nhịp phục vụ.</p>
           <div className="how-trust-note">Đội ngũ Xoài Go hỗ trợ trực tiếp tại Đà Nẵng, đồng hành cùng cửa hàng từ bước thiết lập chương trình đến hướng dẫn theo dõi và đối soát.</div>
           <div className="hero-actions" style={{ marginTop: 26 }}>
-            <a className="btn btn-primary" href={APPS.shop} {...externalLinkProps}>Đăng ký mở gian hàng <span>↗</span></a>
-            <a className="btn btn-soft" href={APPS.user} {...externalLinkProps}>Tham gia hệ thống ưu đãi <span>↗</span></a>
+            <a className="btn btn-primary" href={APPS.shop} {...externalLinkProps}>{CTA.shop} <span>↗</span></a>
+            <a className="btn btn-soft" href={APPS.user} {...externalLinkProps}>{CTA.user} <span>↗</span></a>
           </div>
         </div>
         <div className="how-steps">

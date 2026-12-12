@@ -1,4 +1,4 @@
-import { APPS, CITY, externalLinkProps } from "@/lib/site";
+import { APPS, CITY, CTA, externalLinkProps } from "@/lib/site";
 import { heroStats } from "@/lib/content";
 
 const HERO_IMAGE = "https://i.ibb.co/JW6qRQSr/5c20bff2-6a73-41ab-a43f-f21bd99693e3.png";
@@ -14,8 +14,8 @@ export default function Hero() {
             Một nền tảng – nhiều điểm bán – một hệ thống quyền lợi.<br className="desktop-break" /> Tích lũy ưu đãi khi chi tiêu hằng ngày và<br className="desktop-break" /> sử dụng linh hoạt trên mạng lưới đối tác.
           </p>
           <div className="hero-actions">
-            <a className="btn btn-primary" href={APPS.shop} {...externalLinkProps}>Đăng ký đối tác cửa hàng <span>→</span></a>
-            <a className="btn btn-soft" href={APPS.user} {...externalLinkProps}>Khám phá hệ thống</a>
+            <a className="btn btn-primary" href={APPS.shop} {...externalLinkProps}>{CTA.shop} <span>→</span></a>
+            <a className="btn btn-soft" href={APPS.user} {...externalLinkProps}>{CTA.user} <span>↗</span></a>
           </div>
           <div className="hero-stats desktop-hero-stats">
             {heroStats.map((s) => <div key={s.value}><strong>{s.value}</strong><span>{s.desktop}</span></div>)}
@@ -26,8 +26,8 @@ export default function Hero() {
       <div className="mobile-hero-art" aria-label="Hình ảnh giới thiệu Xoài Go">
         <img src={HERO_IMAGE} alt="Hình ảnh giới thiệu cộng đồng Xoài Go" />
         <div className="mobile-hero-overlay-actions">
-          <a className="mobile-hero-cta mobile-hero-cta-primary" href={APPS.shop} {...externalLinkProps}>Đăng ký đối tác cửa hàng <span>→</span></a>
-          <a className="mobile-hero-cta mobile-hero-cta-secondary" href={APPS.user} {...externalLinkProps}>Khám phá hệ thống</a>
+          <a className="mobile-hero-cta mobile-hero-cta-primary" href={APPS.shop} {...externalLinkProps}>{CTA.shop} <span>→</span></a>
+          <a className="mobile-hero-cta mobile-hero-cta-secondary" href={APPS.user} {...externalLinkProps}>{CTA.user}</a>
         </div>
       </div>
       <div className="hero-stats mobile-hero-stats">

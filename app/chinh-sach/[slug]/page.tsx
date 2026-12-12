@@ -23,7 +23,7 @@ export default async function PolicyPage({ params }: Props) {
 
   return (
     <main>
-      <SiteHeader />
+      <SiteHeader active="/chinh-sach" />
       <article className="legal-page wrap">
         <a className="legal-back" href="/chinh-sach">← Tất cả chính sách</a>
         <span className="eyebrow">{doc.code}</span>

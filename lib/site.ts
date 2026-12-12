@@ -24,20 +24,46 @@ export const COMPANY = {
   hotline: "0762 595 662",
 } as const;
 
+/**
+ * Kênh liên hệ tư vấn. Hiện chỉ dùng email.
+ * Khi có Zalo OA: điền link (vd. "https://zalo.me/<id>") vào `zalo` — nút tư vấn sẽ tự chuyển sang Zalo.
+ */
+export const CONTACT = {
+  email: COMPANY.email,
+  phone: COMPANY.hotline,
+  zalo: null as string | null,
+  consultSubject: "Tư vấn triển khai Xoài Go cho quán",
+} as const;
+
+export function consultLink() {
+  if (CONTACT.zalo) return { href: CONTACT.zalo, label: "Nhắn Zalo tư vấn", external: true };
+  return {
+    href: `mailto:${CONTACT.email}?subject=${encodeURIComponent(CONTACT.consultSubject)}`,
+    label: "Nhận tư vấn qua email",
+    external: false,
+  };
+}
+
+/** Nhãn nút thống nhất cho 2 app — dùng ở mọi nơi để khách không bị rối. */
+export const CTA = {
+  shop: "Đăng ký cửa hàng",
+  user: "Dùng app khách hàng",
+} as const;
+
 export type NavLink = { label: string; href: string; external?: boolean };
 
 export const MAIN_NAV: NavLink[] = [
-  { label: "Trang chủ", href: "/" },
-  { label: "Ứng dụng khách hàng", href: APPS.user, external: true },
-  { label: "Hệ thống quyền lợi", href: "/#community" },
-  { label: "Khám phá quán", href: APPS.userMap, external: true },
-  { label: "Dành cho đối tác", href: "/#merchant" },
+  { label: "Quyền lợi khách hàng", href: "/#community" },
+  { label: "Dành cho cửa hàng", href: "/#merchant" },
+  { label: "Cách hoạt động", href: "/#system" },
   { label: "Hỏi đáp", href: "/#faq" },
+  { label: "Chính sách", href: "/chinh-sach" },
 ];
 
 export const FOOTER_NAV: NavLink[] = [
-  { label: "Cách hoạt động", href: "/#community" },
-  { label: "Đối tác", href: "/#merchant" },
+  { label: "Quyền lợi khách hàng", href: "/#community" },
+  { label: "Dành cho cửa hàng", href: "/#merchant" },
+  { label: "Cách hoạt động", href: "/#system" },
   { label: "Hỏi đáp", href: "/#faq" },
   { label: "Chính sách", href: "/chinh-sach" },
 ];

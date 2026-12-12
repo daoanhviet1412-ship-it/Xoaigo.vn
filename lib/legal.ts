@@ -13,6 +13,8 @@ export type LegalDoc = {
   summary: string;
   version: string;
   effectiveDate: string;
+  /** false = không hiện ở chân trang (vẫn xem được tại /chinh-sach). */
+  showInFooter?: boolean;
 };
 
 export const LEGAL_DOCS: LegalDoc[] = [
@@ -39,6 +41,7 @@ export const LEGAL_DOCS: LegalDoc[] = [
     summary: "Phạm vi hợp tác, phí dịch vụ, xác nhận giao dịch, đối soát và công nợ với cửa hàng đối tác.",
     version: "1.9",
     effectiveDate: "15/12/2026",
+    showInFooter: false,
   },
 ];
 
