@@ -1,6 +1,6 @@
 import SiteHeader from "@/components/site/SiteHeader";
 import Hero from "@/components/site/Hero";
-import Benefits, { FeatureRibbon } from "@/components/site/Benefits";
+import Benefits from "@/components/site/Benefits";
 import SavingsCalculator from "@/components/site/SavingsCalculator";
 import Merchant from "@/components/site/Merchant";
 import HowItWorks from "@/components/site/HowItWorks";
@@ -16,7 +16,6 @@ export default function Home() {
       <ScrollToTopOnLoad />
       <SiteHeader active="/" />
       <Hero />
-      <FeatureRibbon />
       <Benefits />
       <SavingsCalculator />
       <Merchant />

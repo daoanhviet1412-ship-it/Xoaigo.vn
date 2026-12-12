@@ -6,7 +6,7 @@ export default function Faq() {
       <div className="faq-heading">
         <span className="eyebrow">BẠN CÓ THỂ ĐANG THẮC MẮC</span>
         <h2>Hỏi nhanh,<br /><em>hiểu rõ về Xoài.</em></h2>
-        <p>Thông tin về phạm vi triển khai, giao dịch, ưu đãi và trách nhiệm của các bên.</p>
+        
       </div>
       <div className="faq-list">
         {faqs.map(([q, a]) => (

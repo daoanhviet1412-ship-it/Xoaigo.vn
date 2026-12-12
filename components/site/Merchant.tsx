@@ -21,7 +21,6 @@ export default function Merchant() {
         <div className="merchant-copy">
           <span className="eyebrow">DÀNH CHO CỬA HÀNG ĐỊA PHƯƠNG</span>
           <h2>Khách hàng mới.<br /><em>Cơ hội phát triển mới.</em></h2>
-          <p>Xoài Go giúp cửa hàng chủ động thiết lập mức ưu đãi theo phần trăm trên hóa đơn, phù hợp với biên lợi nhuận thực tế. Hệ thống hỗ trợ thu hút khách hàng địa phương, khuyến khích khách quay lại và theo dõi giao dịch, đối soát minh bạch theo từng chương trình.</p>
           <div className="merchant-points">
             {merchantPoints.map((point, i) => (
               <div key={point}><b>{String(i + 1).padStart(2, "0")}</b><span>{point}</span></div>

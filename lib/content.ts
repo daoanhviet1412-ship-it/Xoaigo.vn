@@ -9,13 +9,6 @@ export const heroStats = [
   { value: "Đà Nẵng", desktop: "Hỗ trợ trực tiếp tại địa phương", mobile: "Hỗ trợ trực tiếp" },
 ];
 
-export const features = [
-  { icon: "♜", title: "Ưu đãi quán quen", lines: ["Ưu đãi theo điều kiện", "của từng cửa hàng"] },
-  { icon: "🛒", title: "Quyền lợi tại điểm bán", lines: ["Ưu đãi theo điều kiện", "của từng cửa hàng"] },
-  { icon: "▤", title: "Khám phá quanh bạn", lines: ["Ưu tiên cửa hàng", "tại Đà Nẵng"] },
-  { icon: "♟", title: "Mạng lưới đối tác", lines: ["Nhiều điểm bán, nhiều", "quyền lợi thiết thực"] },
-];
-
 export const benefits = [
   {
     variant: "benefit-feature",
@@ -57,15 +50,11 @@ export const howSteps = [
 ];
 
 export const faqs: [question: string, answer: string][] = [
-  ["Xoài Go là gì?", "Xoài Go là nền tảng kết nối tiêu dùng địa phương, liên kết người tiêu dùng với cửa hàng, quán ăn và đơn vị cung cấp dịch vụ. Người dùng khám phá điểm bán, tích lũy và sử dụng quyền lợi trong mạng lưới đối tác theo điều kiện từng chương trình."],
-  ["Xoài Go đang triển khai ở đâu?", "Xoài Go kết nối cửa hàng và người tiêu dùng tại Đà Nẵng. Đội ngũ hỗ trợ trực tiếp tại địa phương, đồng hành cùng cửa hàng trong quá trình thiết lập chương trình và hướng dẫn vận hành."],
-  ["Tham gia Xoài Go như thế nào?", "Cửa hàng đăng ký thông tin, trao đổi với đội ngũ Xoài Go để thống nhất chương trình phù hợp, sau đó được hướng dẫn thiết lập và vận hành. Người tiêu dùng truy cập ứng dụng khách để khám phá điểm bán và quyền lợi đang áp dụng."],
-  ["Xoài Go có trực tiếp bán hàng hoặc giữ tiền thanh toán không?", "Theo mô hình hiện tại, cửa hàng là bên trực tiếp bán hàng hoặc cung cấp dịch vụ và nhận thanh toán từ khách. Xoài Go không trực tiếp thu, giữ hoặc chi hộ tiền thanh toán cho giao dịch giữa khách hàng và cửa hàng."],
-  ["Quyền lợi tại cửa hàng được áp dụng thế nào?", "Mỗi cửa hàng chủ động thiết lập mức ưu đãi, thời hạn và điều kiện áp dụng. Thông tin được công bố trước để khách hàng biết rõ quyền lợi khi giao dịch."],
-  ["Ưu đãi và điểm thưởng được tính thế nào?", "Mức ưu đãi, điều kiện áp dụng, thời hạn và cách ghi nhận hoặc sử dụng điểm (nếu có) được công bố theo từng chương trình. Người dùng nên xem thông tin chi tiết trên ứng dụng trước khi xác nhận sử dụng; không có một tỷ lệ ưu đãi chung áp dụng cho mọi cửa hàng."],
-  ["Cửa hàng tham gia Xoài Go được lợi gì?", "Cửa hàng có thêm kênh tiếp cận khách hàng địa phương, giới thiệu sản phẩm và dịch vụ, triển khai ưu đãi linh hoạt theo biên lợi nhuận và khuyến khích khách quay lại. Phí hợp tác và cách đối soát được thỏa thuận rõ trước khi triển khai."],
-  ["Ai chịu trách nhiệm về hàng hóa và dịch vụ?", "Cửa hàng trực tiếp cung cấp hàng hóa hoặc dịch vụ chịu trách nhiệm về chất lượng, giá bán, hóa đơn, giao nhận, đổi trả và bảo hành theo quy định áp dụng. Xoài Go tiếp nhận phản ánh liên quan đến nền tảng và phối hợp với cửa hàng xử lý theo quy định và thỏa thuận của các bên."],
-  ["Cửa hàng được hỗ trợ khi tham gia ra sao?", "Đội ngũ Xoài Go hỗ trợ trực tiếp tại Đà Nẵng, đồng hành cùng cửa hàng thiết lập ưu đãi theo phần trăm hóa đơn, hướng dẫn ghi nhận quyền lợi và thống nhất quy trình theo dõi, đối soát trước khi triển khai."],
+  ["Xoài Go là gì?", "Xoài Go là nền tảng kết nối người tiêu dùng với cửa hàng, quán ăn và dịch vụ địa phương tại Đà Nẵng. Người dùng khám phá điểm bán, tích lũy và sử dụng quyền lợi trong mạng lưới đối tác theo điều kiện từng chương trình."],
+  ["Tham gia Xoài Go như thế nào?", "Người tiêu dùng dùng app khách hàng để khám phá điểm bán và quyền lợi đang áp dụng. Cửa hàng đăng ký thông tin, được đội ngũ Xoài Go tại Đà Nẵng hướng dẫn thiết lập chương trình và vận hành."],
+  ["Ưu đãi và điểm thưởng được áp dụng thế nào?", "Mỗi cửa hàng tự công bố mức ưu đãi, thời hạn và điều kiện áp dụng; không có một tỷ lệ chung cho mọi cửa hàng. Quyền lợi được ghi nhận dưới dạng điểm thưởng/voucher — người dùng nên xem chi tiết trên app trước khi sử dụng."],
+  ["Xoài Go có trực tiếp bán hàng hoặc giữ tiền thanh toán không?", "Không. Cửa hàng là bên trực tiếp bán hàng hoặc cung cấp dịch vụ và nhận thanh toán từ khách. Xoài Go không thu, giữ hoặc chi hộ tiền thanh toán giữa khách hàng và cửa hàng."],
+  ["Ai chịu trách nhiệm về hàng hóa và dịch vụ?", "Cửa hàng chịu trách nhiệm về chất lượng, giá bán, hóa đơn, đổi trả và bảo hành. Xoài Go tiếp nhận phản ánh liên quan đến nền tảng và phối hợp với cửa hàng xử lý theo quy định."],
 ];
 
 /**
