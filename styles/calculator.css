@@ -1,0 +1,136 @@
+/* Công cụ ước tính tiết kiệm — thẻ gọn. Kết quả ở trên, thanh kéo ở dưới cùng. */
+/* Khung Quyền lợi phía trên có margin-bottom 110px (64px trên điện thoại); kéo phần này lên sát hơn. */
+.savings-section { padding: 0 0 40px; margin-top: -80px; }
+@media (max-width: 650px) { .savings-section { margin-top: -40px; } }
+/* Tiêu đề cùng kiểu với các phần khác (eyebrow + h2 có chữ nghiêng xanh). */
+.savings-heading { margin-bottom: 18px; }
+.savings-heading .eyebrow { color: #66836f; font-size: 10px; letter-spacing: 2px; }
+.savings-heading h2 {
+  color: #26372d;
+  font-size: clamp(32px, 3.6vw, 48px);
+  line-height: 1.12;
+  letter-spacing: -2px;
+  margin: 16px 0 0;
+  font-weight: 700;
+}
+.savings-heading h2 em { color: #247247; font-family: 'Playfair Display', serif; font-weight: 600; }
+.savings-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  grid-template-areas:
+    "head   result"
+    "slider slider"
+    "note   note";
+  align-items: center;
+  gap: 8px 36px;
+  padding: 18px 26px 14px;
+  border: 1px solid #e3ece5;
+  border-radius: 20px;
+  background: #f7fbf7;
+}
+.savings-head { grid-area: head; }
+.savings-result { grid-area: result; }
+.savings-slider { grid-area: slider; }
+.savings-note { grid-area: note; }
+
+.savings-head label { display: block; color: #26372d; font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+.savings-spend { color: #183d2b; font-size: 18px; font-weight: 800; letter-spacing: -.3px; white-space: nowrap; }
+.savings-spend small { color: #68766d; font-size: 11px; font-weight: 600; letter-spacing: 0; }
+
+.savings-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  flex: 1;
+  margin: 6px 0;
+  border-radius: 99px;
+  background: linear-gradient(to right, #00b14f 0 var(--fill, 0%), #dfe9e2 var(--fill, 0%) 100%);
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.savings-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 24px; height: 24px; border-radius: 50%;
+  background: #fff; border: 3px solid #00b14f;
+  box-shadow: 0 2px 8px rgba(0, 120, 60, .25);
+}
+.savings-range::-moz-range-thumb {
+  width: 18px; height: 18px; border-radius: 50%;
+  background: #fff; border: 3px solid #00b14f;
+}
+.savings-range:focus-visible { outline: 3px solid #b9e6cb; outline-offset: 4px; }
+.savings-slider { display: flex; align-items: center; gap: 12px; color: #8a968d; font-size: 11px; white-space: nowrap; }
+
+.savings-result { display: flex; align-items: center; gap: 16px; }
+.savings-lead { color: #4f5f55; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.savings-figures { display: flex; gap: 8px; margin: 0; flex: 1; }
+.savings-figures div {
+  position: relative;
+  flex: 1;
+  padding: 7px 10px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid #e3ece5;
+  text-align: center;
+}
+.savings-figures dt { color: #68766d; font-size: 11px; }
+.savings-figures dd { position: relative; z-index: 1; margin: 0; color: #183d2b; font-size: 17px; letter-spacing: -.2px; font-weight: 800; white-space: nowrap; }
+.savings-figures .is-main { background: #eaf7ef; border-color: #bfe5cd; }
+.savings-figures .is-main dd { color: #087c3e; font-size: 19px; }
+
+.savings-note { margin: 0; color: #8a968d; font-size: 11px; line-height: 1.5; }
+.savings-note a { color: #087c3e; font-weight: 700; white-space: nowrap; }
+
+/* ---------- Hiệu ứng khi chọn xong số ---------- */
+/* Lớp canvas pháo hoa phủ lên thẻ, chừa khoảng trống phía trên để pháo bung ra ngoài thẻ. */
+.savings-fireworks {
+  position: absolute;
+  left: -16px; right: -16px; top: -140px; bottom: 0;
+  width: calc(100% + 32px); height: calc(100% + 140px);
+  pointer-events: none;
+  z-index: 3;
+}
+.savings-sound {
+  position: absolute;
+  top: 10px; right: 12px;
+  width: 30px; height: 30px;
+  border: 1px solid #e3ece5; border-radius: 50%;
+  background: #fff;
+  font-size: 14px; line-height: 1;
+  cursor: pointer;
+  z-index: 4;
+}
+.savings-sound:hover { border-color: #00b14f; }
+.savings-figures dd.pop { animation: savings-pop 2.4s ease-out; }
+@keyframes savings-pop {
+  0% { transform: scale(1); }
+  12% { transform: scale(1.2); color: #f58220; }
+  30% { transform: scale(1); color: #f58220; }
+  45% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .savings-figures dd.pop { animation: none; }
+}
+
+@media (max-width: 860px) {
+  .savings-section { padding-bottom: 28px; }
+  .savings-heading { margin-bottom: 12px; }
+  .savings-heading h2 { font-size: 30px; letter-spacing: -1.2px; margin-top: 12px; }
+  .savings-card {
+    grid-template-columns: 1fr;
+    grid-template-areas: "head" "result" "slider" "note";
+    gap: 10px;
+    padding: 14px 16px 12px;
+    border-radius: 16px;
+  }
+  .savings-head label { font-size: 14px; padding-right: 36px; white-space: nowrap; }
+  .savings-spend { font-size: 16px; }
+  .savings-lead { display: none; }
+  .savings-figures { gap: 6px; }
+  .savings-figures dd { font-size: clamp(13px, 4vw, 15.5px); letter-spacing: -.4px; }
+  .savings-figures .is-main dd { font-size: clamp(14px, 4.4vw, 17px); }
+  .savings-figures div { padding: 6px 2px; }
+}

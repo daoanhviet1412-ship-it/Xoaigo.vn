@@ -52,6 +52,9 @@ export const CTA = {
 
 export type NavLink = { label: string; href: string; external?: boolean };
 
+/** Bật lại menu trên cùng bằng cách đổi thành true. */
+export const SHOW_MAIN_NAV = false;
+
 export const MAIN_NAV: NavLink[] = [
   { label: "Quyền lợi khách hàng", href: "/#community" },
   { label: "Dành cho cửa hàng", href: "/#merchant" },

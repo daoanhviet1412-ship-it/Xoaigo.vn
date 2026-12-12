@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { APPS, CITY, CTA, MAIN_NAV, externalLinkProps } from "@/lib/site";
+import { APPS, CITY, CTA, MAIN_NAV, SHOW_MAIN_NAV, externalLinkProps } from "@/lib/site";
 
 export default function SiteHeader({ active }: { active?: string }) {
   const [city, setCity] = useState(CITY);
@@ -11,18 +11,20 @@ export default function SiteHeader({ active }: { active?: string }) {
       <a className="brand" href="/" aria-label="Xoài Go trang chủ">
         <img className="brand-primary" src="/xoai-logo.svg" alt="Xoài Go — Kết nối tiêu dùng địa phương." />
       </a>
-      <nav aria-label="Điều hướng chính">
-        {MAIN_NAV.map((item) => (
-          <a
-            key={item.label}
-            href={item.href}
-            className={item.href === active ? "active" : undefined}
-            {...(item.external ? externalLinkProps : {})}
-          >
-            {item.label}
-          </a>
-        ))}
-      </nav>
+      {SHOW_MAIN_NAV && (
+        <nav aria-label="Điều hướng chính">
+          {MAIN_NAV.map((item) => (
+            <a
+              key={item.label}
+              href={item.href}
+              className={item.href === active ? "active" : undefined}
+              {...(item.external ? externalLinkProps : {})}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+      )}
       <div className="nav-actions">
         <label className="location-pill location-picker">
           <span>⌖</span>
