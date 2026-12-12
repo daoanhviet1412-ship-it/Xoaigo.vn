@@ -78,6 +78,5 @@ export const SAVINGS = {
   max: 50_000_000,
   step: 500_000,
   defaultSpend: 10_000_000,
-  note:
-    "Con số chỉ để tham khảo, tính theo mức ưu đãi 10% khi chi tiêu tại cửa hàng đối tác. Mức ưu đãi thực tế do từng cửa hàng công bố và được ghi nhận dưới dạng điểm thưởng/voucher theo Điều khoản sử dụng.",
+  note: "Ước tính tham khảo; mức ưu đãi thực tế do từng cửa hàng công bố, nhận dưới dạng điểm thưởng/voucher.",
 };

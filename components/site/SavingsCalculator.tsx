@@ -1,16 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { APPS, CTA, externalLinkProps } from "@/lib/site";
+import { APPS, externalLinkProps } from "@/lib/site";
 import { SAVINGS } from "@/lib/content";
 
 const vnd = new Intl.NumberFormat("vi-VN");
+const million = new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 1 });
 
-/** 10.000.000 -> "10 triệu", 12.500.000 -> "12,5 triệu" */
-function shortMillion(value: number) {
-  return `${new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 1 }).format(value / 1_000_000)} triệu`;
-}
+/** 10.000.000 -> "10tr", 12.500.000 -> "12,5tr" */
+const short = (value: number) => `${million.format(value / 1_000_000)}tr`;
 
+/** Thẻ gọn: câu hỏi + thanh kéo + tiết kiệm tuần/tháng/năm trên một hàng. */
 export default function SavingsCalculator() {
   const [spend, setSpend] = useState(SAVINGS.defaultSpend);
 
@@ -21,44 +21,40 @@ export default function SavingsCalculator() {
   const fill = ((spend - SAVINGS.min) / (SAVINGS.max - SAVINGS.min)) * 100;
 
   return (
-    <section className="savings-section wrap" id="tiet-kiem" aria-labelledby="savings-title">
+    <section className="savings-section wrap" id="tiet-kiem" aria-label="Ước tính tiết kiệm">
       <div className="savings-card">
-        <div className="savings-input">
-          <span className="eyebrow">ƯỚC TÍNH TIẾT KIỆM</span>
-          <h2 id="savings-title">Một tháng gia đình bạn<br /><em>chi tiêu bao nhiêu?</em></h2>
-
-          <output className="savings-spend" htmlFor="savings-range">
-            {vnd.format(spend)} <small>đ / tháng</small>
-          </output>
-          <input
-            id="savings-range"
-            className="savings-range"
-            type="range"
-            min={SAVINGS.min}
-            max={SAVINGS.max}
-            step={SAVINGS.step}
-            value={spend}
-            onChange={(event) => setSpend(Number(event.target.value))}
-            style={{ "--fill": `${fill}%` } as React.CSSProperties}
-            aria-label="Chi tiêu mỗi tháng của gia đình"
-            aria-valuetext={`${shortMillion(spend)} đồng mỗi tháng`}
-          />
-          <div className="savings-scale" aria-hidden="true">
-            <span>{shortMillion(SAVINGS.min)}</span>
-            <span>{shortMillion(SAVINGS.max)}</span>
+        <div className="savings-ask">
+          <label htmlFor="savings-range">Một tháng gia đình bạn chi tiêu bao nhiêu?</label>
+          <div className="savings-slider">
+            <input
+              id="savings-range"
+              className="savings-range"
+              type="range"
+              min={SAVINGS.min}
+              max={SAVINGS.max}
+              step={SAVINGS.step}
+              value={spend}
+              onChange={(event) => setSpend(Number(event.target.value))}
+              style={{ "--fill": `${fill}%` } as React.CSSProperties}
+              aria-valuetext={`${short(spend)} đồng mỗi tháng`}
+            />
+            <output htmlFor="savings-range" className="savings-spend">{short(spend)}</output>
           </div>
         </div>
 
         <div className="savings-result" aria-live="polite">
-          <p className="savings-lead">Với ưu đãi {Math.round(SAVINGS.rate * 100)}%, gia đình bạn tiết kiệm khoảng</p>
-          <div className="savings-figures">
-            <div><span>Mỗi tuần</span><strong>{vnd.format(weekly)} đ</strong></div>
-            <div className="is-main"><span>Mỗi tháng</span><strong>{vnd.format(monthly)} đ</strong></div>
-            <div><span>Mỗi năm</span><strong>{vnd.format(yearly)} đ</strong></div>
-          </div>
-          <a className="btn btn-primary" href={APPS.user} {...externalLinkProps}>{CTA.user} <span>↗</span></a>
-          <p className="savings-note">{SAVINGS.note}</p>
+          <span className="savings-lead">Tiết kiệm {Math.round(SAVINGS.rate * 100)}%</span>
+          <dl className="savings-figures">
+            <div><dt>Tuần</dt><dd>{vnd.format(weekly)}đ</dd></div>
+            <div className="is-main"><dt>Tháng</dt><dd>{vnd.format(monthly)}đ</dd></div>
+            <div><dt>Năm</dt><dd>{vnd.format(yearly)}đ</dd></div>
+          </dl>
         </div>
+
+        <p className="savings-note">
+          *{SAVINGS.note}{" "}
+          <a href={APPS.user} {...externalLinkProps}>Dùng app khách hàng ↗</a>
+        </p>
       </div>
     </section>
   );
