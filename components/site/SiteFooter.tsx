@@ -24,7 +24,7 @@ export default function SiteFooter() {
           </span>
         </div>
         <nav className="footer-policies" aria-label="Chính sách">
-          {LEGAL_DOCS.map((doc) => <a key={doc.slug} href={`/chinh-sach/${doc.slug}`}>{doc.title}</a>)}
+          {LEGAL_DOCS.filter((doc) => doc.showInFooter !== false).map((doc) => <a key={doc.slug} href={`/chinh-sach/${doc.slug}`}>{doc.title}</a>)}
         </nav>
       </div>
 
