@@ -1,5 +1,17 @@
 /* Công cụ ước tính tiết kiệm — thẻ gọn. Kết quả ở trên, thanh kéo ở dưới cùng. */
-.savings-section { padding: 8px 0 40px; }
+.savings-section { padding: 72px 0 40px; }
+/* Tiêu đề cùng kiểu với các phần khác (eyebrow + h2 có chữ nghiêng xanh). */
+.savings-heading { margin-bottom: 24px; }
+.savings-heading .eyebrow { color: #66836f; font-size: 10px; letter-spacing: 2px; }
+.savings-heading h2 {
+  color: #26372d;
+  font-size: clamp(32px, 3.6vw, 48px);
+  line-height: 1.12;
+  letter-spacing: -2px;
+  margin: 16px 0 0;
+  font-weight: 700;
+}
+.savings-heading h2 em { color: #247247; font-family: 'Playfair Display', serif; font-weight: 600; }
 .savings-card {
   position: relative;
   display: grid;
@@ -102,7 +114,9 @@
 }
 
 @media (max-width: 860px) {
-  .savings-section { padding: 0 0 28px; }
+  .savings-section { padding: 44px 0 28px; }
+  .savings-heading { margin-bottom: 16px; }
+  .savings-heading h2 { font-size: 30px; letter-spacing: -1.2px; margin-top: 12px; }
   .savings-card {
     grid-template-columns: 1fr;
     grid-template-areas: "head" "result" "slider" "note";
@@ -110,7 +124,7 @@
     padding: 14px 16px 12px;
     border-radius: 16px;
   }
-  .savings-head label { font-size: 14px; padding-right: 36px; }
+  .savings-head label { font-size: 14px; padding-right: 36px; white-space: nowrap; }
   .savings-spend { font-size: 16px; }
   .savings-lead { display: none; }
   .savings-figures { gap: 6px; }

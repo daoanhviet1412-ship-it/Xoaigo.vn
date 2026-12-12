@@ -99,12 +99,16 @@ export default function SavingsCalculator() {
   };
 
   return (
-    <section className="savings-section wrap" id="tiet-kiem" aria-label="Ước tính tiết kiệm">
+    <section className="savings-section wrap" id="tiet-kiem" aria-labelledby="savings-title">
+      <div className="savings-heading">
+        <span className="eyebrow">ƯỚC TÍNH TIẾT KIỆM</span>
+        <h2 id="savings-title">Gia đình bạn<br /><em>tiết kiệm được bao nhiêu?</em></h2>
+      </div>
       <div className="savings-card">
         <canvas className="savings-fireworks" ref={canvasRef} aria-hidden="true" />
 
         <div className="savings-head">
-          <label htmlFor="savings-range">Một tháng gia đình bạn chi tiêu bao nhiêu?</label>
+          <label htmlFor="savings-range">Chi tiêu gia đình mỗi tháng</label>
           <output htmlFor="savings-range" className="savings-spend">
             {vnd.format(spend)}đ<small> / tháng</small>
           </output>
