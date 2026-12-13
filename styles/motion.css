@@ -34,7 +34,19 @@
   }
 }
 
+/* Máy bật "Giảm chuyển động": vẫn mờ dần → rõ cho trang có nhịp, nhưng không trượt/không trôi. */
+.reveal-soft .reveal,
+.reveal-soft .reveal.savings-card,
+.reveal-soft .reveal.merchant-photo,
+.reveal-soft .reveal.step {
+  translate: none !important;
+  scale: none !important;
+  /* globals.css ép mọi transition về ~0 khi giảm chuyển động → ghi đè riêng cho hiệu ứng mờ dần */
+  transition-property: opacity !important;
+  transition-duration: .6s !important;
+  transition-timing-function: ease !important;
+  transition-delay: calc(var(--i, 0) * 70ms) !important;
+}
 @media (prefers-reduced-motion: reduce) {
-  .reveal-on .reveal { opacity: 1; translate: none; scale: none; transition: none; }
   .benefit-image img, .merchant-photo img { animation: none; }
 }

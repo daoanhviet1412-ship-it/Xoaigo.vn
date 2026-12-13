@@ -4,8 +4,8 @@ import { useEffect } from "react";
 
 /**
  * Hiệu ứng hiện dần khi cuộn: các khối trượt lên + rõ dần lúc vào màn hình, nhóm thẻ hiện lần lượt.
- * Chạy trên mọi trình duyệt (IntersectionObserver). Nếu JS lỗi hoặc khách bật "giảm chuyển động",
- * nội dung vẫn hiện bình thường vì chỉ ẩn khi <html> có class "reveal-on".
+ * Chạy trên mọi trình duyệt (IntersectionObserver). Nếu JS lỗi, nội dung vẫn hiện bình thường vì chỉ ẩn
+ * khi <html> có class "reveal-on". Máy bật "Giảm chuyển động": chỉ mờ dần → rõ (không trượt) — class "reveal-soft".
  */
 const GROUPS = [
   ".hero-stats > div",
@@ -24,7 +24,8 @@ const GROUPS = [
 
 export default function ScrollReveal() {
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+    if (!("IntersectionObserver" in window)) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("reveal-soft");
 
     const els: HTMLElement[] = [];
     for (const sel of GROUPS) {

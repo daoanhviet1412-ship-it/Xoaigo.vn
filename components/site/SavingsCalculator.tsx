@@ -76,7 +76,7 @@ export default function SavingsCalculator() {
     // Lần đầu khung hiện trên màn hình: tự kéo thử từ 2 triệu lên 10 triệu + bắn 1 đợt pháo (không tiếng),
     // để khách hiểu ngay là kéo được.
     const card = cardRef.current;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduce = false; // vẫn chạy thử số + pháo hoa kể cả khi máy bật "Giảm chuyển động"
     let io: IntersectionObserver | null = null;
     if (card && !reduce && "IntersectionObserver" in window) {
       io = new IntersectionObserver((entries) => {
@@ -126,7 +126,6 @@ export default function SavingsCalculator() {
     const canvas = canvasRef.current;
     const range = rangeRef.current;
     if (!fw || !canvas || !range) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     timers.current.forEach(clearTimeout);
     timers.current = [];
