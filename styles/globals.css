@@ -1009,7 +1009,7 @@ footer { background: #F8FBF9; }
 .hero {
   position: relative;
   isolation: isolate;
-  background-image: url("https://i.ibb.co/JW6qRQSr/5c20bff2-6a73-41ab-a43f-f21bd99693e3.png");
+  background-image: url("/_next/image?url=https%3A%2F%2Fi.ibb.co%2FJW6qRQSr%2F5c20bff2-6a73-41ab-a43f-f21bd99693e3.png&w=1920&q=75");
   background-repeat: no-repeat;
   background-position: center right;
   background-size: cover;
@@ -1531,7 +1531,7 @@ footer { background: #F8FBF9; }
     width: calc(100% + 40px);
     aspect-ratio: 3 / 2;
     margin: 18px -20px 0;
-    background-image: url("https://i.ibb.co/JW6qRQSr/5c20bff2-6a73-41ab-a43f-f21bd99693e3.png");
+    background-image: url("/_next/image?url=https%3A%2F%2Fi.ibb.co%2FJW6qRQSr%2F5c20bff2-6a73-41ab-a43f-f21bd99693e3.png&w=828&q=75");
     background-repeat: no-repeat;
     background-position: center center;
     background-size: contain;
