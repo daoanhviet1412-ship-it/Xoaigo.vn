@@ -1,14 +1,14 @@
 import { APPS, CTA, externalLinkProps } from "@/lib/site";
 import { appSteps } from "@/lib/content";
 
-/** Dùng app 4 bước: ảnh chụp app thật trong khung điện thoại. Điện thoại: vuốt ngang; máy tính: 4 khung một hàng. */
+/** Dùng app 3 bước: ảnh chụp app thật trong khung điện thoại. Điện thoại: vuốt ngang; máy tính: 4 khung một hàng. */
 export default function HowItWorks() {
   return (
     <section className="how-section app-section" id="system">
       <div className="wrap">
         <div className="app-intro">
           <span className="eyebrow light">ỨNG DỤNG XOÀI GO</span>
-          <h2>Dùng app chỉ 4 bước</h2>
+          <h2>Dùng app chỉ 3 bước</h2>
           <p>Từ tìm quán đến nhận điểm thưởng, mọi thứ nằm gọn trong một ứng dụng.</p>
         </div>
 
