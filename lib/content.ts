@@ -42,11 +42,12 @@ export const merchantPoints = [
   "Theo dõi giao dịch, đối soát rõ ràng và vận hành linh hoạt theo từng chương trình",
 ];
 
-export const howSteps = [
-  { title: "Kết nối cửa hàng", text: "Tiếp nhận thông tin điểm bán và nhu cầu kinh doanh tại Đà Nẵng." },
-  { title: "Thiết lập ưu đãi theo % trên bill", text: "Cửa hàng chủ động chọn mức ưu đãi, thời gian và điều kiện phù hợp." },
-  { title: "Tích lũy và sử dụng quyền lợi", text: "Khách hàng nhận và sử dụng quyền lợi tại mạng lưới đối tác theo chương trình." },
-  { title: "Theo dõi và đối soát minh bạch", text: "Thông tin giao dịch và quyền lợi được ghi nhận tập trung để cửa hàng dễ kiểm soát." },
+/** Phần "Dùng app 4 bước": ảnh chụp app khách hàng thật (public/images/app). */
+export const appSteps = [
+  { image: "/images/app/kham-pha.webp", title: "Khám phá quán", text: "Tìm quán ăn, cà phê, dịch vụ quanh bạn kèm ưu đãi đang áp dụng.", alt: "Màn hình Khám phá của app Xoài Go" },
+  { image: "/images/app/ban-do.webp", title: "Xem trên bản đồ", text: "Thấy ngay quán gần bạn và mức ưu đãi của từng quán.", alt: "Màn hình Bản đồ quán gần bạn" },
+  { image: "/images/app/quet-qr.webp", title: "Quét QR, nhận điểm", text: "Quét mã tại quầy, nhập tiền quán báo, điểm thưởng ghi nhận ngay.", alt: "Màn hình nhập tiền sau khi quét QR tại quầy" },
+  { image: "/images/app/lich-su.webp", title: "Theo dõi điểm", text: "Xem điểm đã tích và lịch sử giao dịch mọi lúc.", alt: "Màn hình Lịch sử điểm thưởng" },
 ];
 
 export const faqs: [question: string, answer: string][] = [
