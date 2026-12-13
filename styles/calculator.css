@@ -135,3 +135,128 @@
   .savings-figures .is-main dd { font-size: 17px; }
   .savings-figures div { padding: 6px 2px; }
 }
+
+/* =========================================================
+   Bản nổi bật: nền xanh đậm, viền sáng chạy quanh, ô "Mỗi tháng" vàng xoài lấp lánh.
+   ========================================================= */
+@property --savings-spin { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
+.savings-card {
+  color: #eaf7ef;
+  border: 0;
+  border-radius: 24px;
+  padding: 22px 28px 16px;
+  background:
+    radial-gradient(120% 140% at 100% 0%, rgba(255, 201, 40, .22), transparent 45%),
+    radial-gradient(90% 120% at 0% 100%, rgba(61, 220, 132, .18), transparent 50%),
+    linear-gradient(135deg, #0b3320 0%, #0f5132 55%, #0a7a3d 100%);
+  box-shadow: 0 28px 60px -26px rgba(8, 90, 48, .6), inset 0 1px 0 rgba(255, 255, 255, .08);
+}
+/* viền gradient xoay quanh khung */
+.savings-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 2px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--savings-spin), #ffd400, #f58220, #3ddc84, #00c2ff, #ffd400);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: savings-spin 6s linear infinite;
+  pointer-events: none;
+}
+@keyframes savings-spin { to { --savings-spin: 360deg; } }
+
+.savings-head label { color: #cdeedb; }
+.savings-spend { color: #fff; }
+.savings-spend small { color: rgba(255, 255, 255, .65); }
+.savings-lead { color: #ffe08a; }
+
+.savings-figures div {
+  background: rgba(255, 255, 255, .08);
+  border: 1px solid rgba(255, 255, 255, .16);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.savings-figures dt { color: rgba(255, 255, 255, .72); }
+.savings-figures dd { color: #fff; }
+
+.savings-figures .is-main {
+  overflow: hidden;
+  background: linear-gradient(135deg, #ffe066 0%, #ffc928 45%, #f59a23 100%);
+  border-color: rgba(255, 240, 180, .9);
+  box-shadow: 0 10px 26px -8px rgba(255, 186, 40, .65);
+  transform: scale(1.04);
+}
+.savings-figures .is-main dt { color: #6b4300; font-weight: 700; }
+.savings-figures .is-main dd { color: #2b1a00; }
+/* ánh sáng quét ngang ô Mỗi tháng */
+.savings-figures .is-main::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; left: -60%;
+  width: 45%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .65), transparent);
+  transform: skewX(-18deg);
+  animation: savings-shine 3.6s ease-in-out infinite;
+}
+@keyframes savings-shine {
+  0%, 55% { left: -60%; }
+  85%, 100% { left: 130%; }
+}
+
+.savings-track { position: relative; flex: 1; display: flex; align-items: center; }
+.savings-range {
+  background: linear-gradient(to right, #ffd400 0, #f58220 var(--fill, 0%), rgba(255, 255, 255, .2) var(--fill, 0%) 100%);
+}
+.savings-range::-webkit-slider-thumb { border-color: #ffc928; box-shadow: 0 0 0 6px rgba(255, 201, 40, .25), 0 4px 10px rgba(0, 0, 0, .3); }
+.savings-range::-moz-range-thumb { border-color: #ffc928; }
+.savings-slider { color: rgba(255, 255, 255, .6); }
+
+/* gợi ý "Kéo thử" dưới nút kéo, biến mất sau lần chạm đầu */
+.savings-hint {
+  position: absolute;
+  top: 20px;
+  transform: translateX(-50%);
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: #ffc928;
+  color: #2b1a00;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: savings-nudge 1.4s ease-in-out infinite;
+  z-index: 2;
+}
+@keyframes savings-nudge {
+  0%, 100% { transform: translateX(-50%); }
+  50% { transform: translateX(calc(-50% + 10px)); }
+}
+
+.savings-note { color: rgba(255, 255, 255, .6); }
+.savings-note a { color: #ffd84d; }
+.savings-sound { background: rgba(255, 255, 255, .12); border-color: rgba(255, 255, 255, .28); }
+.savings-sound:hover { border-color: #ffd84d; }
+
+.savings-figures dd.pop { animation-name: savings-pop-dark; }
+@keyframes savings-pop-dark {
+  0% { transform: scale(1); }
+  12% { transform: scale(1.2); color: #ffe08a; }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+.savings-figures .is-main dd.pop { animation-name: savings-pop; }
+
+@media (max-width: 860px) {
+  .savings-card { padding: 16px 16px 12px; border-radius: 18px; }
+  .savings-note { margin-top: 14px; }
+  .savings-figures .is-main { transform: scale(1.03); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .savings-card::before, .savings-figures .is-main::after, .savings-hint { animation: none; }
+}
+/* chừa chỗ cho nhãn "Kéo thử" khi còn hiện */
+.savings-card:has(.savings-hint) .savings-note { margin-top: 20px; }
