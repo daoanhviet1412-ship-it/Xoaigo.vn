@@ -5,6 +5,7 @@ import { APPS, externalLinkProps } from "@/lib/site";
 import { SAVINGS } from "@/lib/content";
 import { createFireworks, type Fireworks } from "@/lib/fireworks";
 import * as sfx from "@/lib/sfx";
+import { normalizeSpend, shareText, shareUrl } from "@/lib/share";
 
 const vnd = new Intl.NumberFormat("vi-VN");
 const million = new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 1 });
@@ -48,6 +49,7 @@ export default function SavingsCalculator() {
   const [pop, setPop] = useState(0);
   const [soundOn, setSoundOn] = useState(true);
   const [touched, setTouched] = useState(false);
+  const [toast, setToast] = useState("");
   const touchedRef = useRef(false);
   const cardRef = useRef<HTMLDivElement>(null);
 
@@ -62,6 +64,14 @@ export default function SavingsCalculator() {
       if (localStorage.getItem(SOUND_KEY) === "off") setSoundOn(false);
     } catch {}
     if (canvasRef.current) fwRef.current = createFireworks(canvasRef.current);
+
+    // Mở từ link chia sẻ (?tk=...): đặt sẵn thanh kéo đúng số của người gửi, không chạy demo.
+    const preset = normalizeSpend(new URLSearchParams(window.location.search).get("tk"));
+    if (preset) {
+      touchedRef.current = true;
+      setTouched(true);
+      setSpend(preset);
+    }
 
     // Lần đầu khung hiện trên màn hình: tự kéo thử từ 2 triệu lên 10 triệu + bắn 1 đợt pháo (không tiếng),
     // để khách hiểu ngay là kéo được.
@@ -160,6 +170,24 @@ export default function SavingsCalculator() {
     setTouched(true);
   };
 
+  /** Chia sẻ: điện thoại mở bảng chia sẻ (Zalo, Messenger…); máy tính sao chép link. */
+  const share = async () => {
+    const url = shareUrl(spend);
+    const text = shareText(spend);
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: "Xoài Go – Ước tính tiết kiệm", text, url });
+        return;
+      }
+      await navigator.clipboard.writeText(`${text} ${url}`);
+      setToast("Đã sao chép link — dán vào Zalo/Facebook để gửi nhé!");
+    } catch (err) {
+      if ((err as Error)?.name === "AbortError") return; // khách tự huỷ
+      setToast(url);
+    }
+    window.setTimeout(() => setToast(""), 3500);
+  };
+
   const toggleSound = () => {
     const next = !soundOn;
     setSoundOn(next);
@@ -241,10 +269,14 @@ export default function SavingsCalculator() {
           <span aria-hidden="true">{short(SAVINGS.max)}</span>
         </div>
 
-        <p className="savings-note">
-          *{SAVINGS.note}{" "}
-          <a href={APPS.user} {...externalLinkProps}>Dùng app khách hàng ↗</a>
-        </p>
+        <div className="savings-foot">
+          <p className="savings-note">*{SAVINGS.note}</p>
+          <div className="savings-actions">
+            <button type="button" className="savings-share" onClick={share}>Chia sẻ kết quả 🎉</button>
+            <a className="savings-app" href={APPS.user} {...externalLinkProps}>Dùng app khách hàng ↗</a>
+          </div>
+          {toast && <p className="savings-toast" role="status">{toast}</p>}
+        </div>
       </div>
     </section>
   );
