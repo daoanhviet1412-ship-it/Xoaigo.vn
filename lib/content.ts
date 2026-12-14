@@ -3,10 +3,11 @@
  * Lưu ý: nội dung phải khớp với Điều khoản sử dụng (XG-CUS-001) và Đề án đã nộp.
  */
 
+/** 3 ý ngắn dưới nút ở đầu trang — nói thẳng khách được gì. Mức ưu đãi tối đa do quán tự đặt (≤ 30%). */
 export const heroStats = [
-  { value: "4 bước", desktop: "Quy trình vận hành rõ ràng", mobile: "Quy trình rõ ràng" },
-  { value: "Theo % bill", desktop: "Cửa hàng chủ động ưu đãi", mobile: "Chủ động mức ưu đãi" },
-  { value: "Đà Nẵng", desktop: "Hỗ trợ trực tiếp tại địa phương", mobile: "Hỗ trợ trực tiếp" },
+  { value: "Quét QR", desktop: "Tích điểm ngay tại quầy", mobile: "Tích điểm tại quầy" },
+  { value: "0đ", desktop: "Miễn phí khách và quán", mobile: "Miễn phí khách & quán" },
+  { value: "Tới 30%", desktop: "Ưu đãi linh động từng quán", mobile: "Ưu đãi theo từng quán" },
 ];
 
 export const benefits = [
