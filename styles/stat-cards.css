@@ -1,0 +1,69 @@
+/* 3 thẻ ở đầu trang: thẻ trắng + biểu tượng màu (phương án A). */
+.stat-cards { display: flex; gap: 12px; margin-top: 40px; max-width: 600px; }
+.stat-card {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 14px 13px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid #e6ede7;
+  box-shadow: 0 10px 24px -18px rgba(15, 81, 50, .45);
+  transition: transform .2s, box-shadow .2s;
+}
+.stat-card:hover { transform: translateY(-2px); box-shadow: 0 14px 28px -16px rgba(15, 81, 50, .5); }
+.stat-icon {
+  display: grid;
+  place-items: center;
+  width: 38px; height: 38px;
+  border-radius: 11px;
+}
+.stat-icon svg { width: 22px; height: 22px; }
+.tone-green .stat-icon { background: #e3f5ea; color: #087c3e; }
+.tone-gold .stat-icon { background: #fff1cc; color: #8a5a00; }
+.tone-orange .stat-icon { background: #ffe4cc; color: #a34a00; }
+.stat-text strong { display: block; color: #0f5132; font-size: 19px; font-weight: 800; letter-spacing: -.3px; line-height: 1.2; white-space: nowrap; }
+.tone-orange .stat-text strong { color: #d45f00; }
+.stat-text span { display: block; margin-top: 3px; color: #5e6b63; font-size: 12.5px; line-height: 1.4; }
+
+/* biểu tượng QR nhấp nháy nhẹ */
+.stat-icon.is-pulse { position: relative; }
+.stat-icon.is-pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 0 rgba(8, 124, 62, .35);
+  animation: stat-pulse 2.2s ease-out infinite;
+}
+@keyframes stat-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(8, 124, 62, .35); }
+  70%, 100% { box-shadow: 0 0 0 10px rgba(8, 124, 62, 0); }
+}
+
+/* điện thoại: 3 thẻ xếp dọc, mỗi thẻ một hàng ngang icon + chữ */
+@media (max-width: 700px) {
+  .stat-cards.mobile-hero-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: calc(100% - 38px);
+    max-width: none;
+    margin: 18px auto 8px;
+    text-align: left;
+  }
+  .stat-cards.mobile-hero-stats > .stat-card {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-right: 1px solid #e6ede7;
+  }
+  .stat-cards.mobile-hero-stats .stat-text strong { font-size: 16px; color: #0f5132; }
+  .stat-cards.mobile-hero-stats .tone-orange .stat-text strong { color: #d45f00; }
+  .stat-cards.mobile-hero-stats .stat-text span { font-size: 12px; margin-top: 1px; color: #5e6b63; }
+  .stat-icon { width: 36px; height: 36px; }
+}
+@media (prefers-reduced-motion: reduce) { .stat-icon.is-pulse::after { animation: none; } }

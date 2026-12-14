@@ -3,12 +3,12 @@
  * Lưu ý: nội dung phải khớp với Điều khoản sử dụng (XG-CUS-001) và Đề án đã nộp.
  */
 
-/** 3 ý ngắn dưới nút ở đầu trang — nói thẳng khách được gì. Mức ưu đãi tối đa do quán tự đặt (≤ 30%). */
+/** 3 thẻ ngắn dưới nút ở đầu trang. Mức ưu đãi tối đa do quán tự đặt (≤ 30%). */
 export const heroStats = [
-  { value: "Quét QR", desktop: "Tích điểm ngay tại quầy", mobile: "Tích điểm tại quầy" },
-  { value: "0đ", desktop: "Miễn phí khách và quán", mobile: "Miễn phí khách & quán" },
-  { value: "Tới 30%", desktop: "Ưu đãi linh động từng quán", mobile: "Ưu đãi theo từng quán" },
-];
+  { icon: "qr", tone: "green", value: "Quét QR", desktop: "Tích điểm ngay tại quầy", mobile: "Tích điểm ngay tại quầy" },
+  { icon: "megaphone", tone: "gold", value: "Marketing 0đ", desktop: "Quán chỉ chi khi có khách", mobile: "Quán chỉ chi khi có khách" },
+  { icon: "discount", tone: "orange", value: "Tới 30%", desktop: "Ưu đãi linh động từng quán", mobile: "Ưu đãi linh động từng quán" },
+] as const;
 
 export const benefits = [
   {

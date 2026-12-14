@@ -5,6 +5,7 @@ import "@/styles/premium-sections.css";
 import "@/styles/legal.css";
 import "@/styles/calculator.css";
 import "@/styles/app-preview.css";
+import "@/styles/stat-cards.css";
 
 export const metadata: Metadata = {
   title: "Xoài Go – Nền tảng kết nối tiêu dùng địa phương & ưu đãi tại Đà Nẵng",

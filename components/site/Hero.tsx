@@ -1,5 +1,5 @@
 import { APPS, CITY, CTA, externalLinkProps } from "@/lib/site";
-import { heroStats } from "@/lib/content";
+import StatCards from "@/components/site/StatCards";
 import { optimized, optimizedSrcSet } from "@/lib/image";
 
 const HERO_IMAGE = "https://i.ibb.co/JW6qRQSr/5c20bff2-6a73-41ab-a43f-f21bd99693e3.png";
@@ -18,9 +18,7 @@ export default function Hero() {
             <a className="btn btn-primary" href={APPS.shop} {...externalLinkProps}>{CTA.shop} <span>→</span></a>
             <a className="btn btn-soft" href={APPS.user} {...externalLinkProps}>{CTA.user} <span>↗</span></a>
           </div>
-          <div className="hero-stats desktop-hero-stats">
-            {heroStats.map((s) => <div key={s.value}><strong>{s.value}</strong><span>{s.desktop}</span></div>)}
-          </div>
+          <StatCards variant="desktop" />
         </div>
       </section>
 
@@ -38,9 +36,7 @@ export default function Hero() {
           <a className="mobile-hero-cta mobile-hero-cta-secondary" href={APPS.user} {...externalLinkProps}>{CTA.user}</a>
         </div>
       </div>
-      <div className="hero-stats mobile-hero-stats">
-        {heroStats.map((s) => <div key={s.value}><strong>{s.value}</strong><span>{s.mobile}</span></div>)}
-      </div>
+      <StatCards variant="mobile" />
     </>
   );
 }
