@@ -129,3 +129,8 @@
   .stat-cards.mobile-hero-stats .tone-orange .stat-text strong { color: #0a8a45; }
   .stat-cards.mobile-hero-stats .stat-text span { color: #5e6b63; }
 }
+
+/* máy tính: ẩn bộ thẻ dành cho điện thoại (tránh hiện 2 lần) */
+@media (min-width: 701px) {
+  .stat-cards.mobile-hero-stats { display: none; }
+}
