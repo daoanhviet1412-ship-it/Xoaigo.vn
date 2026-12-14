@@ -12,7 +12,7 @@ export default function Hero() {
           <div className="eyebrow"><i /> CỘNG ĐỒNG TIÊU DÙNG {CITY.toUpperCase()}</div>
           <h1>Kết nối tiêu dùng<br /><em>địa phương.</em></h1>
           <p className="hero-lead">
-            Một nền tảng – nhiều điểm bán – một hệ thống quyền lợi.<br className="desktop-break" /> Tích lũy ưu đãi khi chi tiêu hằng ngày và<br className="desktop-break" /> sử dụng linh hoạt trên mạng lưới đối tác.
+            Một nền tảng – nhiều điểm bán – một hệ thống quyền lợi.<br className="desktop-break" /> Tích lũy ưu đãi khi chi tiêu hằng ngày và sử dụng linh hoạt trên mạng lưới đối tác.
           </p>
           <div className="hero-actions">
             <a className="btn btn-primary" href={APPS.shop} {...externalLinkProps}>{CTA.shop} <span>→</span></a>

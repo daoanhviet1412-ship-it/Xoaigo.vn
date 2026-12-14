@@ -8,7 +8,7 @@ export default function HowItWorks() {
       <div className="wrap">
         <div className="app-intro">
           <span className="eyebrow light">ỨNG DỤNG XOÀI GO</span>
-          <h2>Dùng app chỉ 3 bước</h2>
+          <h2>Dùng app Xoài Go,<br /><em>chỉ 3 bước đơn giản.</em></h2>
           <p>Từ tìm quán đến nhận điểm thưởng, mọi thứ nằm gọn trong một ứng dụng.</p>
         </div>
 

@@ -181,6 +181,7 @@ export default function SavingsCalculator() {
           <output htmlFor="savings-range" className="savings-spend">
             <Count value={spend} /><small> / tháng</small>
           </output>
+          <span className="savings-lead">→ tiết kiệm {Math.round(SAVINGS.rate * 100)}% mỗi tháng</span>
         </div>
 
         <button
@@ -195,7 +196,6 @@ export default function SavingsCalculator() {
         </button>
 
         <div className="savings-result" aria-live="polite">
-          <span className="savings-lead">Tiết kiệm {Math.round(SAVINGS.rate * 100)}%</span>
           <dl className="savings-figures">
             {figures.map((f, i) => (
               <div key={f.label} className={f.main ? "is-main" : undefined} ref={(el) => { boxRefs.current[i] = el; }}>
