@@ -1,0 +1,165 @@
+/* =========================================================
+   Đồng bộ tổng thể (12/2026)
+   - Một màu xanh chính cho nút: #0A8A45 (đậm hơn khi rê chuột)
+   - Một màu xanh rêu cho các dải nền tối: #134430
+   - Nút phụ: trắng, viền xanh nhạt #8CCBA6 (cùng kiểu 3 ô đầu trang)
+   - Vàng xoài chỉ dùng làm điểm nhấn: nút ở dải cuối trang, ô "Mỗi tháng"
+   - Chữ: Be Vietnam Pro + Playfair Display (nghiêng) — không dùng thêm kiểu khác
+   ========================================================= */
+:root {
+  --xg-green: #0a8a45;
+  --xg-green-hover: #077a3b;
+  --xg-forest: #134430;
+  --xg-line: #8ccba6;
+}
+
+/* ---------- Nút bấm ---------- */
+.btn.btn-primary,
+a.nav-cta,
+.site-header .nav-cta,
+.app-cta .btn.btn-primary,
+.merchant-copy .btn.btn-primary {
+  background: var(--xg-green) !important;
+  background-image: none !important;
+  color: #fff !important;
+  box-shadow: 0 10px 22px -12px rgba(10, 138, 69, .7) !important;
+}
+.btn.btn-primary:hover,
+a.nav-cta:hover,
+.app-cta .btn.btn-primary:hover,
+.merchant-copy .btn.btn-primary:hover {
+  background: var(--xg-green-hover) !important;
+}
+.btn.btn-soft {
+  background: #fff !important;
+  color: var(--xg-forest) !important;
+  border: 1.5px solid var(--xg-line) !important;
+  box-shadow: none !important;
+}
+.btn.btn-soft:hover { border-color: var(--xg-green) !important; }
+
+/* ---------- Dải nền tối: cùng một màu xanh rêu ---------- */
+.how-section.app-section,
+main > .join-section,
+.join-section {
+  background-color: var(--xg-forest) !important;
+}
+
+/* ---------- Đầu trang (máy tính) ---------- */
+@media (min-width: 701px) {
+  .hero h1 {
+    font-size: clamp(48px, 4.7vw, 70px) !important;
+    letter-spacing: -2.5px !important;
+  }
+  .hero-lead {
+    font-size: 18px !important;
+    line-height: 1.7 !important;
+    max-width: 520px !important;
+    text-wrap: pretty;
+  }
+  /* bớt khoảng trắng thừa dưới đầu trang */
+  .hero.wrap {
+    padding-bottom: 40px !important;
+    min-height: 0 !important;
+  }
+}
+
+/* ---------- Một bộ chữ: tiêu đề thẻ quyền lợi ---------- */
+.benefit-content h3 {
+  font-family: "Be Vietnam Pro", Arial, sans-serif !important;
+  font-weight: 700 !important;
+  letter-spacing: -.5px;
+}
+.benefit-content h3 em {
+  font-family: "Playfair Display", serif !important;
+}
+.card-index { letter-spacing: 1.6px; }
+
+/* ---------- Khung tiết kiệm ---------- */
+/* viền chạy quanh: chỉ vàng xoài + xanh, bỏ cầu vồng */
+.savings-card::before {
+  background: conic-gradient(
+    from var(--savings-spin),
+    #ffc928 0deg,
+    rgba(140, 203, 166, .25) 90deg,
+    #8ccba6 180deg,
+    rgba(255, 201, 40, .25) 270deg,
+    #ffc928 360deg
+  ) !important;
+}
+.savings-head .savings-spend { display: block; }
+.savings-head .savings-lead {
+  display: block;
+  width: fit-content;
+  margin-top: 8px;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: rgba(255, 201, 40, .16);
+  color: #ffe08a;
+  font-size: 12px;
+  font-weight: 700;
+  position: static !important;
+  transform: none !important;
+}
+
+/* ---------- Mục "Ứng dụng Xoài Go" ---------- */
+.app-intro h2 {
+  font-size: clamp(32px, 3.6vw, 50px) !important;
+  line-height: 1.12 !important;
+  letter-spacing: -1.2px !important;
+  color: #fff !important;
+}
+.app-intro h2 em {
+  font-family: "Playfair Display", serif !important;
+  font-weight: 600;
+  color: #c9e5d0 !important;
+}
+@media (min-width: 701px) {
+  .app-section .app-intro {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 680px;
+  }
+  .app-section .app-steps {
+    width: 100% !important;
+    max-width: none !important;
+    justify-content: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  .app-section .app-cta {
+    display: flex;
+    justify-content: center;
+  }
+}
+
+/* ---------- Chân trang: logo nhỏ còn một nửa ---------- */
+.footer-brand img.brand-primary,
+.footer-brand img {
+  width: 95px !important;
+  height: auto !important;
+}
+@media (max-width: 700px) {
+  .footer-brand img.brand-primary,
+  .footer-brand img { width: 88px !important; }
+}
+
+/* ---------- Đồng bộ các nút dạng "viên thuốc" còn lại ---------- */
+/* nút ở dải "Đưa quán của bạn lên Xoài Go": cùng màu xanh chính */
+.join-inner .btn.btn-light,
+.join-section .btn.btn-light {
+  background: var(--xg-green) !important;
+  background-image: none !important;
+  color: #fff !important;
+  border: 1.5px solid rgba(140, 203, 166, .55) !important;
+  box-shadow: 0 10px 22px -12px rgba(0, 0, 0, .5) !important;
+}
+.join-inner .btn.btn-light:hover,
+.join-section .btn.btn-light:hover { background: var(--xg-green-hover) !important; }
+/* số bước trong mục app: tròn xanh chính, viền xanh nhạt (cùng kiểu icon 3 ô đầu trang) */
+.app-step-no {
+  background: var(--xg-green) !important;
+  color: #fff !important;
+  box-shadow: 0 0 0 2px rgba(140, 203, 166, .55) !important;
+}

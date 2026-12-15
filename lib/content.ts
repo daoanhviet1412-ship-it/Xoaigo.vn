@@ -3,19 +3,19 @@
  * Lưu ý: nội dung phải khớp với Điều khoản sử dụng (XG-CUS-001) và Đề án đã nộp.
  */
 
-/** 3 ý ngắn dưới nút ở đầu trang — nói thẳng khách được gì. Mức ưu đãi tối đa do quán tự đặt (≤ 30%). */
+/** 3 thẻ ngắn dưới nút ở đầu trang. Mức ưu đãi tối đa do quán tự đặt (≤ 30%). */
 export const heroStats = [
-  { value: "Quét QR", desktop: "Tích điểm ngay tại quầy", mobile: "Tích điểm tại quầy" },
-  { value: "0đ", desktop: "Miễn phí khách và quán", mobile: "Miễn phí khách & quán" },
-  { value: "Tới 30%", desktop: "Ưu đãi linh động từng quán", mobile: "Ưu đãi theo từng quán" },
-];
+  { icon: "qr", tone: "green", value: "Quét QR", desktop: "Tích điểm ngay tại quầy", mobile: "Tích điểm ngay tại quầy" },
+  { icon: "megaphone", tone: "gold", value: "Marketing 0đ", desktop: "Quán chỉ chi khi có khách", mobile: "Quán chỉ chi khi có khách" },
+  { icon: "discount", tone: "orange", value: "Tới 30%", desktop: "Ưu đãi linh động từng quán", mobile: "Ưu đãi linh động từng quán" },
+] as const;
 
 export const benefits = [
   {
     variant: "benefit-feature",
     image: "/images/uu-dai-thanh-vien.webp",
     alt: "Món ăn tại cửa hàng địa phương dành cho thành viên Xoài Go",
-    index: "01 / MEMBER PERKS",
+    index: "01 · THÀNH VIÊN",
     title: ["Ưu đãi", "thành viên."],
     text: "Tích lũy và sử dụng quyền lợi tại mạng lưới đối tác theo điều kiện chương trình.",
   },
@@ -23,7 +23,7 @@ export const benefits = [
     variant: "benefit-warm",
     image: "/images/kham-pha-diem-ban.webp",
     alt: "Người tiêu dùng cùng tham gia mua sắm",
-    index: "02 / LOCAL DISCOVERY",
+    index: "02 · KHÁM PHÁ",
     title: ["Khám phá", "điểm bán."],
     text: "Tìm kiếm địa điểm ăn uống, đồ uống và dịch vụ thiết yếu tại Đà Nẵng.",
   },
@@ -31,7 +31,7 @@ export const benefits = [
     variant: "benefit-green",
     image: "/images/ro-gia-ro-dieu-kien.webp",
     alt: "Thực phẩm tươi tại cửa hàng",
-    index: "03 / CONSUMER RIGHTS",
+    index: "03 · MINH BẠCH",
     title: ["Rõ giá,", "rõ điều kiện."],
     text: "Quyền lợi được ghi nhận và sử dụng theo điều khoản từng chương trình, hiển thị rõ để người dùng dễ theo dõi.",
   },
