@@ -144,3 +144,22 @@ main > .join-section,
   .footer-brand img.brand-primary,
   .footer-brand img { width: 88px !important; }
 }
+
+/* ---------- Đồng bộ các nút dạng "viên thuốc" còn lại ---------- */
+/* nút ở dải "Đưa quán của bạn lên Xoài Go": cùng màu xanh chính */
+.join-inner .btn.btn-light,
+.join-section .btn.btn-light {
+  background: var(--xg-green) !important;
+  background-image: none !important;
+  color: #fff !important;
+  border: 1.5px solid rgba(140, 203, 166, .55) !important;
+  box-shadow: 0 10px 22px -12px rgba(0, 0, 0, .5) !important;
+}
+.join-inner .btn.btn-light:hover,
+.join-section .btn.btn-light:hover { background: var(--xg-green-hover) !important; }
+/* số bước trong mục app: tròn xanh chính, viền xanh nhạt (cùng kiểu icon 3 ô đầu trang) */
+.app-step-no {
+  background: var(--xg-green) !important;
+  color: #fff !important;
+  box-shadow: 0 0 0 2px rgba(140, 203, 166, .55) !important;
+}
