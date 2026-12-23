@@ -68,5 +68,5 @@ export const SAVINGS = {
   max: 50_000_000,
   step: 500_000,
   defaultSpend: 10_000_000,
-  note: "Ước tính tham khảo; mức ưu đãi thực tế do từng cửa hàng công bố, nhận dưới dạng điểm thưởng/voucher.",
+  note: "Số tham khảo. Mức thực nhận tuỳ khuyến mại của từng quán (từ 10%, nhiều quán 15–20%); khách nhận 70% mức này dưới dạng điểm thưởng, tỷ lệ theo từng thời kỳ.",
 };
