@@ -181,7 +181,7 @@ export default function SavingsCalculator() {
           <output htmlFor="savings-range" className="savings-spend">
             <Count value={spend} /><small> / tháng</small>
           </output>
-          <span className="savings-lead">→ tiết kiệm {Math.round(SAVINGS.rate * 100)}% mỗi tháng</span>
+          <span className="savings-lead">→ ước tính với {Math.round(SAVINGS.rate * 100)}%/tháng</span>
         </div>
 
         <button

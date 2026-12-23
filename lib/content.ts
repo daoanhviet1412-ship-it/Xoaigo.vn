@@ -53,7 +53,7 @@ export const appSteps = [
 export const faqs: [question: string, answer: string][] = [
   ["Xoài Go là gì?", "Xoài Go là nền tảng kết nối người tiêu dùng với cửa hàng, quán ăn và dịch vụ địa phương tại Đà Nẵng. Người dùng khám phá điểm bán, tích lũy và sử dụng quyền lợi trong mạng lưới đối tác theo điều kiện từng chương trình."],
   ["Tham gia Xoài Go như thế nào?", "Người tiêu dùng dùng app khách hàng để khám phá điểm bán và quyền lợi đang áp dụng. Cửa hàng đăng ký thông tin, được đội ngũ Xoài Go tại Đà Nẵng hướng dẫn thiết lập chương trình và vận hành."],
-  ["Ưu đãi và điểm thưởng được áp dụng thế nào?", "Mỗi cửa hàng tự công bố mức ưu đãi, thời hạn và điều kiện áp dụng; không có một tỷ lệ chung cho mọi cửa hàng. Quyền lợi được ghi nhận dưới dạng điểm thưởng/voucher — người dùng nên xem chi tiết trên app trước khi sử dụng."],
+  ["Ưu đãi và điểm thưởng được áp dụng thế nào?", "Mỗi cửa hàng tự công bố mức ưu đãi, thời hạn và điều kiện áp dụng; không có một tỷ lệ chung cho mọi cửa hàng. Quyền lợi được ghi nhận dưới dạng điểm thưởng — người dùng nên xem chi tiết trên app trước khi sử dụng."],
   ["Xoài Go có trực tiếp bán hàng hoặc giữ tiền thanh toán không?", "Không. Cửa hàng là bên trực tiếp bán hàng hoặc cung cấp dịch vụ và nhận thanh toán từ khách. Xoài Go không thu, giữ hoặc chi hộ tiền thanh toán giữa khách hàng và cửa hàng."],
   ["Ai chịu trách nhiệm về hàng hóa và dịch vụ?", "Cửa hàng chịu trách nhiệm về chất lượng, giá bán, hóa đơn, đổi trả và bảo hành. Xoài Go tiếp nhận phản ánh liên quan đến nền tảng và phối hợp với cửa hàng xử lý theo quy định."],
 ];
@@ -68,5 +68,5 @@ export const SAVINGS = {
   max: 50_000_000,
   step: 500_000,
   defaultSpend: 10_000_000,
-  note: "Ước tính tham khảo; mức ưu đãi thực tế do từng cửa hàng công bố, nhận dưới dạng điểm thưởng/voucher.",
+  note: "Ước tính tham khảo; mức ưu đãi thực tế do từng cửa hàng công bố, nhận dưới dạng điểm thưởng.",
 };
